@@ -109,7 +109,14 @@
           Cài lên điện thoại
         </button>
         <button id="btnTestBeep" type="button" class="px-3.5 py-2 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-xs font-semibold text-[#0F1A16] transition cursor-pointer">
-          Thử tiếng bíp
+          Thử giọng &amp; bíp
+        </button>
+        <button id="btnVoiceToggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A564C] hover:bg-[#13423A] text-white text-xs font-bold transition cursor-pointer" aria-pressed="true">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"></path>
+          </svg>
+          <span id="voiceLabel">Giọng HLV: Bật</span>
         </button>
         <button id="btnSoundToggle" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#0F1A16] hover:bg-[#22352E] text-white text-xs font-bold transition cursor-pointer" aria-pressed="true">
           <svg id="iconSoundOn" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -829,6 +836,82 @@
       playTone(783.99, 260, 280, "triangle", 0.28);
     }
 
+    // =========================================================================
+    // ENERGETIC VIETNAMESE FITNESS COACH VOICE (Web Speech API)
+    // =========================================================================
+    let voiceEnabled = true;
+    let cachedViVoice = null;
+    const MOTIVATION_LINES = [
+      "Rất tốt! Giữ nhịp thở đều và siết chắc cơ mông nhé!",
+      "Tuyệt vời! Tập trung dồn lực vào gót chân, cố lên nào!",
+      "Đúng rồi! Bạn đang làm cực kỳ tốt, giữ vững tư thế nhé!",
+      "Nóng cơ rồi đấy! Thêm vài nhịp chất lượng nữa nào!"
+    ];
+
+    function pickVietnameseVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const vi = voices.filter(v => (v.lang || "").toLowerCase().startsWith("vi"));
+      if (vi.length) {
+        // Prefer natural iOS Linh or Google Vietnamese voice
+        const preferred = vi.find(v => /linh|google|an|hoai/i.test(v.name)) || vi[0];
+        cachedViVoice = preferred;
+        return preferred;
+      }
+      return null;
+    }
+
+    if ("speechSynthesis" in window) {
+      pickVietnameseVoice();
+      if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
+        window.speechSynthesis.onvoiceschanged = pickVietnameseVoice;
+      }
+    }
+
+    function stopCoachSpeech() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakCoach(text, force = false) {
+      if ((!voiceEnabled && !force) || !("speechSynthesis" in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "vi-VN";
+        const v = cachedViVoice || pickVietnameseVoice();
+        if (v) utter.voice = v;
+        // Upbeat, energetic workout coach prosody
+        utter.rate = 1.08;
+        utter.pitch = 1.12;
+        utter.volume = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function cleanSpokenName(raw) {
+      return raw.replace(/^\d+\.\s*/, "").replace(/\s*\([^)]*\)/g, "").trim();
+    }
+
+    function announceStartExercise(item, idx, setNum) {
+      const cleanName = cleanSpokenName(item.name);
+      if (setNum === 1) {
+        speakCoach(`Bài tập ${idx + 1}: ${cleanName}! Sẵn sàng, siết chắc cơ, bắt đầu nào!`);
+      } else if (setNum === item.sets) {
+        speakCoach(`Hiệp cuối cùng của bài ${cleanName}! Hết mình nhé, bắt đầu!`);
+      } else {
+        speakCoach(`Hiệp ${setNum}, ${cleanName}! Giữ vững phong độ, bắt đầu nào!`);
+      }
+    }
+
+    function announceRest(sec, nextText) {
+      const cleanNext = cleanSpokenName(nextText);
+      speakCoach(`Hết giờ! Nghỉ giữa hiệp ${sec} giây. Hít thở sâu và thả lỏng chân nhé!`);
+    }
+
+
     // DOM refs
     const elSelectedDayBanner = document.getElementById("selectedDayBanner");
     const btnMarkDayDone = document.getElementById("btnMarkDayDone");
@@ -1097,6 +1180,7 @@
     function stopTimer() {
       if (timerId !== null) { clearInterval(timerId); timerId = null; }
       isRunning = false;
+      stopCoachSpeech();
     }
 
     function advanceInterval() {
@@ -1116,6 +1200,7 @@
             saveState();
           }
           beepComplete();
+          speakCoach("Tuyệt vời! Bạn đã hoàn thành xuất sắc buổi tập hôm nay! Nhớ uống thêm nước và thả lỏng bắp chân nhé!");
           render();
           renderWeek();
           return;
@@ -1125,6 +1210,7 @@
           timeLeft = item.restSec;
           totalPhaseSec = item.restSec;
           beepStartRest();
+          announceRest(item.restSec, getNextLabel());
           render();
           return;
         }
@@ -1135,6 +1221,7 @@
         timeLeft = nextItem.workSec;
         totalPhaseSec = nextItem.workSec;
         beepStartWork();
+        announceStartExercise(nextItem, stepIndex, currentSet);
         render();
       } else if (phase === "rest") {
         if (currentSet < item.sets) currentSet++;
@@ -1144,6 +1231,7 @@
         timeLeft = nextItem.workSec;
         totalPhaseSec = nextItem.workSec;
         beepStartWork();
+        announceStartExercise(nextItem, stepIndex, currentSet);
         render();
       }
     }
@@ -1151,6 +1239,16 @@
     function tick() {
       if (timeLeft > 1) {
         timeLeft--;
+        if (phase === "work") {
+          if (timeLeft === 5) {
+            speakCoach("Còn 5 giây cuối, cố lên nào!");
+          } else if (totalPhaseSec >= 40 && timeLeft === Math.floor(totalPhaseSec / 2)) {
+            const line = MOTIVATION_LINES[(stepIndex + currentSet) % MOTIVATION_LINES.length];
+            speakCoach(line);
+          }
+        } else if (phase === "rest" && timeLeft === 5) {
+          speakCoach("Còn 5 giây nữa vào bài tiếp theo, chuẩn bị vào tư thế nào!");
+        }
         if (timeLeft <= 3 && timeLeft >= 1) beepCountdown();
         renderTimerOnly();
       } else {
@@ -1164,6 +1262,11 @@
       stopTimer();
       isRunning = true;
       beepStartWork();
+      if (phase === "work") {
+        announceStartExercise(getCurrentItem(), stepIndex, currentSet);
+      } else if (phase === "rest") {
+        speakCoach(`Tiếp tục nghỉ ${timeLeft} giây, hít thở sâu nhé!`);
+      }
       timerId = setInterval(tick, 1000);
       render();
     }
@@ -1425,11 +1528,29 @@
       }
     });
 
+    const btnVoiceToggle = document.getElementById("btnVoiceToggle");
+    const voiceLabel = document.getElementById("voiceLabel");
+
+    btnVoiceToggle.addEventListener("click", () => {
+      voiceEnabled = !voiceEnabled;
+      btnVoiceToggle.setAttribute("aria-pressed", String(voiceEnabled));
+      if (voiceEnabled) {
+        voiceLabel.textContent = "Giọng HLV: Bật";
+        btnVoiceToggle.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1A564C] hover:bg-[#13423A] text-white text-xs font-bold transition cursor-pointer";
+        speakCoach("Đã bật giọng huấn luyện viên! Cùng tập hết mình nhé!", true);
+      } else {
+        voiceLabel.textContent = "Giọng HLV: Tắt";
+        btnVoiceToggle.className = "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-[#2B3B35] text-xs font-bold transition cursor-pointer";
+        stopCoachSpeech();
+      }
+    });
+
     btnTestBeep.addEventListener("click", () => {
       const prev = soundEnabled;
       soundEnabled = true;
       beepStartWork();
       soundEnabled = prev;
+      speakCoach("Bài tập 1! Sẵn sàng siết cơ mông, còn 5 giây cuối, cố lên nào!", true);
     });
 
     document.querySelectorAll(".routine-tab").forEach((tab) => {
