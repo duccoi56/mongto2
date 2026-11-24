@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tap-tai-nha-pwa-v1';
+const CACHE_NAME = 'tap-tai-nha-pwa-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -23,16 +23,21 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request).then((resp) => {
-        if (resp && resp.status === 200 && resp.type === 'basic') {
+  const isNav = event.request.mode === 'navigate' || (event.request.headers.get('accept') || '').includes('text/html');
+  if (isNav) {
+    // Network-first for HTML so updates on GitHub Pages appear immediately, falling back to cache offline
+    event.respondWith(
+      fetch(event.request).then((resp) => {
+        if (resp && resp.status === 200) {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
         }
         return resp;
-      }).catch(() => cached);
-      return cached || networkFetch;
-    })
+      }).catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
 });
