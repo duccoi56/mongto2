@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tap-tai-nha-pwa-v4';
+const CACHE_NAME = 'tap-tai-nha-pwa-v11';
 const ASSETS = [
   './',
   './index.html',
