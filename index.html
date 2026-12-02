@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đồng Hồ Tập Tại Nhà 7 Ngày (v2.6 — Giải Phẫu Chuẩn 100% · 2×4kg)</title>
+  <title>Đồng Hồ Tập Tại Nhà 7 Ngày (v3.0 Toàn Diện — Giải Phẫu Động · Calo MET · Biểu Đồ)</title>
   <meta name="theme-color" content="#B83E25">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -114,6 +114,61 @@
     .hiit-climb-2 { animation: climbKnee2 1.7s ease-in-out infinite; transform-origin: 274px 188px; }
     .hiit-db-arm  { animation: deadBugArm 2.4s ease-in-out infinite; transform-origin: 252px 228px; }
     .hiit-db-leg  { animation: deadBugLeg 2.4s ease-in-out infinite; transform-origin: 336px 236px; }
+
+    /* Dark Mode Overrides (calm, high-contrast for evening workouts) */
+    body.dark-mode {
+      background-color: #0D1512 !important;
+      color: #E8F1ED !important;
+    }
+    body.dark-mode header,
+    body.dark-mode .bg-white {
+      background-color: #15221D !important;
+      color: #E8F1ED !important;
+    }
+    body.dark-mode .bg-\[\#F6F9F7\],
+    body.dark-mode .bg-\[\#EEF2EF\],
+    body.dark-mode .bg-\[\#EBF1EE\],
+    body.dark-mode .bg-\[\#F5F9F7\] {
+      background-color: #1B2C26 !important;
+    }
+    body.dark-mode .bg-\[\#FDF6F4\],
+    body.dark-mode .bg-\[\#FDF3F0\] {
+      background-color: #2A1B18 !important;
+    }
+    body.dark-mode .bg-\[\#F1F9F7\],
+    body.dark-mode .bg-\[\#E5F3F0\] {
+      background-color: #16332D !important;
+    }
+    body.dark-mode .border-\[\#D2DDD7\],
+    body.dark-mode .border-\[\#C6D3CC\],
+    body.dark-mode .border-\[\#E6EDE9\],
+    body.dark-mode .border-\[\#DDE6E1\],
+    body.dark-mode .border-\[\#F2D5CE\] {
+      border-color: #293F37 !important;
+    }
+    body.dark-mode .text-\[\#0F1A16\],
+    body.dark-mode .text-\[\#1F2E28\] {
+      color: #ECF5F1 !important;
+    }
+    body.dark-mode .text-\[\#2B3B35\],
+    body.dark-mode .text-\[\#42544D\] {
+      color: #A9C2B8 !important;
+    }
+    body.dark-mode .text-\[\#8E2B16\] {
+      color: #F49782 !important;
+    }
+    body.dark-mode .text-\[\#1A564C\] {
+      color: #6CD0BC !important;
+    }
+    body.dark-mode input {
+      background-color: #0F1A16 !important;
+      color: #ECF5F1 !important;
+      border-color: #2E473E !important;
+    }
+    body.dark-mode #mobileStickyBar {
+      background-color: rgba(21, 34, 29, 0.96) !important;
+      border-color: #293F37 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-[#FDECE8] selection:text-[#0F1A16]">
@@ -135,11 +190,17 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <button id="btnFocusMode" type="button" class="px-3.5 py-2 rounded-xl border border-[#1A564C] bg-[#E5F3F0] hover:bg-[#D4ECE6] text-xs font-bold text-[#1A564C] transition cursor-pointer" aria-pressed="false">
-          Chế độ Tập trung
+        <button id="btnThemeToggle" type="button" class="px-3 py-2 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-xs font-bold text-[#0F1A16] transition cursor-pointer" aria-pressed="false" title="Đổi giao diện Sáng / Tối">
+          Giao diện: Sáng
         </button>
-        <button id="btnOpenMetrics" type="button" class="px-3.5 py-2 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-xs font-bold text-[#0F1A16] transition cursor-pointer">
-          Số đo cơ thể
+        <button id="btnMetronomeToggle" type="button" class="px-3 py-2 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-xs font-bold text-[#0F1A16] transition cursor-pointer" aria-pressed="false" title="Bật tiếng tích tắc giữ nhịp 1s-2s-3s">
+          Nhịp 1-2-3: Tắt
+        </button>
+        <button id="btnFocusMode" type="button" class="px-3 py-2 rounded-xl border border-[#1A564C] bg-[#E5F3F0] hover:bg-[#D4ECE6] text-xs font-bold text-[#1A564C] transition cursor-pointer" aria-pressed="false">
+          Tập trung
+        </button>
+        <button id="btnOpenMetrics" type="button" class="px-3 py-2 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-xs font-bold text-[#0F1A16] transition cursor-pointer">
+          Tiến độ &amp; Sao lưu
         </button>
         <button id="btnInstallPwa" type="button" class="px-3.5 py-2 rounded-xl border border-[#B83E25] bg-[#FDECE8] hover:bg-[#F9DDD6] text-xs font-bold text-[#8E2B16] transition cursor-pointer">
           Cài lên điện thoại
@@ -169,7 +230,7 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-24 lg:pb-8 space-y-5">
 
     <!-- 7-Day Integrated Schedule Selector -->
     <section id="scheduleSection" aria-label="Lịch tập 7 ngày" class="bg-white rounded-3xl border border-[#D2DDD7] shadow-sm p-5 space-y-4">
@@ -183,6 +244,7 @@
             ○ Đánh dấu xong Thứ 2
           </button>
           <span id="weekCountBadge" class="text-xs font-bold px-3 py-2 rounded-xl bg-[#EEF2EF] text-[#0F1A16] border border-[#D2DDD7] tabular-nums">0 / 7 ngày</span>
+          <button id="btnArchiveWeek" type="button" class="px-3 py-2 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-xs font-bold text-[#0F1A16] transition cursor-pointer" title="Lưu tổng kết tuần này vào lịch sử và sang tuần mới">Lưu &amp; Tuần mới</button>
         </div>
       </div>
 
@@ -213,6 +275,13 @@
         </div>
       </div>
 
+      <!-- Collapsible Workout Settings Drawer (keeps mobile viewport compact!) -->
+      <div class="pt-2 border-t border-[#E6EDE9]">
+        <button id="btnToggleSettings" type="button" class="w-full flex flex-wrap items-center justify-between gap-2 py-1.5 text-left cursor-pointer" aria-expanded="false">
+          <span id="settingsSummaryPill" class="text-xs font-extrabold text-[#0F1A16]">Cài đặt tập luyện · Tuần 1 · Thể lực cao · 0/3 thói quen</span>
+          <span id="settingsChevron" class="text-xs font-bold text-[#1A564C]">Mở rộng ▾</span>
+        </button>
+        <div id="settingsDrawer" class="hidden pt-2 space-y-3">
       <!-- 4-Week Progressive Overload Selector (2x4kg) -->
       <div class="pt-3 border-t border-[#E6EDE9] space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -234,6 +303,10 @@
             <button id="btnCardioHigh" type="button" data-cardio="fatburn" class="cardio-mode-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-[#2B3B35] hover:text-[#0F1A16] transition cursor-pointer">Đốt mỡ nâng cao</button>
             <button id="btnCardioPro" type="button" data-cardio="athlete" class="cardio-mode-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-[#B83E25] text-white transition cursor-pointer">Thể lực cao · Đốt mỡ mạnh</button>
           </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span class="text-xs font-bold text-[#2B3B35]">Bảo vệ cổ tay (tự đổi bài chống tay HIIT sang đứng/nằm thảm):</span>
+          <button id="btnWristSafeToggle" type="button" class="px-3 py-1 rounded-lg text-xs font-bold border border-[#C6D3CC] bg-white text-[#2B3B35] hover:bg-[#EEF2EF] transition cursor-pointer" aria-pressed="false">Bảo vệ cổ tay: Tắt</button>
         </div>
       </div>
 
@@ -259,6 +332,8 @@
         <button type="button" data-routine="stretch" class="routine-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer bg-white text-[#0F1A16] border border-[#C6D3CC] hover:bg-[#EEF2EF]">
           Giãn Cơ Bắp Chân (10 phút)
         </button>
+      </div>
+        </div>
       </div>
     </section>
 
@@ -499,6 +574,20 @@
 
   </main>
 
+  <!-- Mobile 1-Hand Sticky Bottom Bar -->
+  <div id="mobileStickyBar" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-sm border-t border-[#D2DDD7] px-3 py-2.5 shadow-lg">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
+      <div class="min-w-[64px]">
+        <p id="mobileStickyTimer" class="text-lg font-extrabold tabular-nums text-[#0F1A16] leading-none">00:35</p>
+        <p id="mobileStickyPhase" class="text-[10px] font-bold uppercase text-[#8E2B16] mt-0.5 truncate max-w-[90px]">ĐANG TẬP</p>
+      </div>
+      <button id="btnMobilePlay" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-[#B83E25] text-white text-xs font-extrabold shadow-sm cursor-pointer">▶ Bắt đầu</button>
+      <button id="btnMobileAdd15" type="button" class="py-2.5 px-3 rounded-xl border border-[#C6D3CC] bg-[#F6F9F7] text-[#0F1A16] text-xs font-bold tabular-nums cursor-pointer">+15s</button>
+      <button id="btnMobileSkip" type="button" class="py-2.5 px-3 rounded-xl border border-[#C6D3CC] bg-white text-[#0F1A16] text-xs font-bold cursor-pointer">Bỏ qua →</button>
+    </div>
+  </div>
+
+
   <!-- Weekly Body Metrics Tracker Modal -->
   <div id="metricsModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-xl border border-[#D2DDD7] space-y-4">
@@ -511,6 +600,21 @@
       </div>
 
       <div id="metricsSummaryDelta" class="hidden grid grid-cols-5 gap-1.5 text-center"></div>
+
+      <!-- Visual Trend Chart (SVG) for 5 Body Metrics -->
+      <div id="metricsChartWrap" class="hidden rounded-2xl bg-[#F6F9F7] border border-[#D2DDD7] p-3 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] font-bold">
+          <span class="text-[#0F1A16]">Biểu đồ xu hướng (Mốc đầu → Mới nhất)</span>
+          <div class="flex flex-wrap gap-2 text-[10px]">
+            <span class="text-[#B83E25]">● Mông</span>
+            <span class="text-[#1A564C]">● Cân</span>
+            <span class="text-[#2563EB]">● Eo</span>
+            <span class="text-[#D97706]">● Đùi</span>
+            <span class="text-[#7C3AED]">● Bắp chân</span>
+          </div>
+        </div>
+        <svg id="metricsTrendSvg" viewBox="0 0 420 130" class="w-full h-32 block"></svg>
+      </div>
 
       <form id="metricsForm" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 bg-[#F6F9F7] p-4 rounded-2xl border border-[#D2DDD7]">
         <label class="text-xs font-bold text-[#2B3B35] space-y-1">
@@ -541,6 +645,28 @@
       <div class="space-y-2">
         <p class="text-xs font-extrabold uppercase tracking-wider text-[#42544D]">Lịch sử đo</p>
         <div id="metricsHistoryList" class="space-y-2 text-xs text-[#2B3B35]"></div>
+      </div>
+
+      <!-- Archived Weekly Workout History -->
+      <div class="pt-3 border-t border-[#E6EDE9] space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-[#42544D]">Lịch sử các tuần đã tập</p>
+          <span id="streakBadge" class="text-xs font-bold text-[#1A564C] tabular-nums">0 tuần đã lưu</span>
+        </div>
+        <div id="weeklyHistoryList" class="space-y-1.5 text-xs text-[#2B3B35]"></div>
+      </div>
+
+      <!-- 1-Click Backup & Restore JSON -->
+      <div class="pt-3 border-t border-[#E6EDE9] space-y-2">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-[#42544D]">Sao lưu &amp; Khôi phục dữ liệu</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnExportBackup" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-[#1A564C] hover:bg-[#13423A] text-white text-xs font-bold transition cursor-pointer">⬇ Tải file sao lưu (.json)</button>
+          <label class="flex-1 py-2.5 px-3 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-[#0F1A16] text-xs font-bold text-center transition cursor-pointer">
+            ⬆ Khôi phục từ file
+            <input id="inputImportBackup" type="file" accept="application/json,.json" class="hidden">
+          </label>
+        </div>
+        <p id="backupStatusMsg" class="hidden text-xs font-bold text-[#1A564C]"></p>
       </div>
     </div>
   </div>
@@ -1245,7 +1371,12 @@
     let checkedDays = {};
     let dailyHabits = {};
     let bodyMetrics = []; // [{ date, weight, waist, glute, thigh, calf }]
-    let feelLogs = {};    // { T2: "glute" | "leg" }
+    let feelLogs = {};
+    let weeklyHistory = []; // [{ weekLabel, date, daysDone, totalKcal }]
+    let darkMode = false;
+    let metronomeEnabled = false;
+    let wristSafeMode = false;
+    let settingsOpen = false;    // { T2: "glute" | "leg" }
     let lastLoadedVideoId = "";
     let cadenceTimeoutId = null;
     let cadencePhase = 0;
@@ -1254,8 +1385,8 @@
     let hiitPoseToggle = false;
     let hiitPoseIntervalId = null;
 
-    const STORAGE_KEY = "workout_timer_mong_chan_v6";
-    const LEGACY_KEYS = ["workout_timer_mong_chan_v5", "workout_timer_mong_chan_v4", "workout_timer_mong_chan_v3"];
+    const STORAGE_KEY = "workout_timer_mong_chan_v7";
+    const LEGACY_KEYS = ["workout_timer_mong_chan_v6", "workout_timer_mong_chan_v5", "workout_timer_mong_chan_v4", "workout_timer_mong_chan_v3"];
     try {
       let saved = localStorage.getItem(STORAGE_KEY);
       if (!saved) {
@@ -1273,21 +1404,33 @@
         if (parsed && Array.isArray(parsed.bodyMetrics)) bodyMetrics = parsed.bodyMetrics;
         if (parsed && typeof parsed.feelLogs === "object") feelLogs = parsed.feelLogs;
         if (parsed && typeof parsed.userWeightKg === "number" && parsed.userWeightKg >= 30 && parsed.userWeightKg <= 150) userWeightKg = parsed.userWeightKg;
+        if (parsed && Array.isArray(parsed.weeklyHistory)) weeklyHistory = parsed.weeklyHistory;
+        if (parsed && typeof parsed.darkMode === "boolean") darkMode = parsed.darkMode;
+        if (parsed && typeof parsed.metronomeEnabled === "boolean") metronomeEnabled = parsed.metronomeEnabled;
+        if (parsed && typeof parsed.wristSafeMode === "boolean") wristSafeMode = parsed.wristSafeMode;
       }
     } catch (e) {}
 
     function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          checkedDays, progWeek, cardioMode, userWeightKg, dailyHabits, bodyMetrics, feelLogs
+          checkedDays, progWeek, cardioMode, userWeightKg, dailyHabits, bodyMetrics, feelLogs, weeklyHistory, darkMode, metronomeEnabled, wristSafeMode
         }));
       } catch (e) {}
     }
 
+    const WRIST_SAFE_REPL = {
+      hiitPlankStep: { key: "deadBug",    short: "Đổi: Dead Bug bụng",  name: "Dead Bug (Thay Plank · Bảo vệ cổ tay)",         overlay: "deadBug",    img: IMAGES.deadBug,    cue: "Nằm ngửa ép sát thắt lưng xuống thảm, duỗi tay chân đối diện — không tì cổ tay, không tải bắp chân." },
+      hiitShoulder:  { key: "hiitBoxing", short: "Đổi: Đấm xoay eo",    name: "Shadow Boxing xoay eo (Bảo vệ cổ tay)",         overlay: "hiitBoxing", img: IMAGES.hiitBoxing, cue: "Đứng phẳng gót đấm luân phiên xoay eo siết bụng — không tì cổ tay, êm bắp chân." },
+      hiitClimber:   { key: "hiitKnee",   short: "Đổi: Nâng gối chéo",  name: "Cross-Knee Drive chậm (Bảo vệ cổ tay)",         overlay: "hiitKnee",   img: IMAGES.hiitKnee,   cue: "Nâng gối chéo chạm khuỷu tay, chân trụ đặt phẳng gót — không tì cổ tay." }
+    };
+
     function getSubSteps(item) {
-      if (item.subStepsKey === "6") return HIIT_SUBSTEPS_6;
-      if (item.subStepsKey === "t5") return HIIT_SUBSTEPS_T5;
-      return HIIT_SUBSTEPS_4;
+      let base = HIIT_SUBSTEPS_4;
+      if (item.subStepsKey === "6") base = HIIT_SUBSTEPS_6;
+      else if (item.subStepsKey === "t5") base = HIIT_SUBSTEPS_T5;
+      if (!wristSafeMode) return base;
+      return base.map((s) => WRIST_SAFE_REPL[s.key] || s);
     }
 
     function getEffSets(item) {
@@ -1461,6 +1604,11 @@
       playTone(659.25, 130, 140, "triangle", 0.25);
       playTone(783.99, 260, 280, "triangle", 0.28);
     }
+    function playTempoTick(phaseIdx) {
+      if (!metronomeEnabled || !soundEnabled || !isRunning) return;
+      const freqs = [740, 587, 440]; // Phase 0: Up (bright), Phase 1: Hold (mid), Phase 2: Slow lower (warm low)
+      playTone(freqs[phaseIdx % 3] || 520, 55, 0, "sine", 0.14);
+    }
 
     // Vietnamese Fitness Coach Voice
     let voiceEnabled = true;
@@ -1555,7 +1703,27 @@
 
     // DOM refs
     const elScheduleSection = document.getElementById("scheduleSection");
+    const btnThemeToggle = document.getElementById("btnThemeToggle");
+    const btnMetronomeToggle = document.getElementById("btnMetronomeToggle");
     const btnFocusMode = document.getElementById("btnFocusMode");
+    const btnArchiveWeek = document.getElementById("btnArchiveWeek");
+    const btnToggleSettings = document.getElementById("btnToggleSettings");
+    const elSettingsDrawer = document.getElementById("settingsDrawer");
+    const elSettingsSummaryPill = document.getElementById("settingsSummaryPill");
+    const elSettingsChevron = document.getElementById("settingsChevron");
+    const btnWristSafeToggle = document.getElementById("btnWristSafeToggle");
+    const elMetricsChartWrap = document.getElementById("metricsChartWrap");
+    const elMetricsTrendSvg = document.getElementById("metricsTrendSvg");
+    const elStreakBadge = document.getElementById("streakBadge");
+    const elWeeklyHistoryList = document.getElementById("weeklyHistoryList");
+    const btnExportBackup = document.getElementById("btnExportBackup");
+    const inputImportBackup = document.getElementById("inputImportBackup");
+    const elBackupStatusMsg = document.getElementById("backupStatusMsg");
+    const elMobileStickyTimer = document.getElementById("mobileStickyTimer");
+    const elMobileStickyPhase = document.getElementById("mobileStickyPhase");
+    const btnMobilePlay = document.getElementById("btnMobilePlay");
+    const btnMobileAdd15 = document.getElementById("btnMobileAdd15");
+    const btnMobileSkip = document.getElementById("btnMobileSkip");
     const btnOpenMetrics = document.getElementById("btnOpenMetrics");
     const elMetricsModal = document.getElementById("metricsModal");
     const btnCloseMetricsModal = document.getElementById("btnCloseMetricsModal");
@@ -1963,6 +2131,9 @@
       cadenceTimeoutId = setTimeout(() => {
         cadencePhase = (cadencePhase + 1) % 3;
         updateCadenceHighlight();
+        if (item && !item.isHiitCombo && !item.isStretch && phase === "work") {
+          playTempoTick(cadencePhase);
+        }
         scheduleNextCadence();
       }, delayMs);
     }
@@ -2261,6 +2432,7 @@
           const moveTotal = hs.isTrans ? getEffSubTransSec(item) : getEffSubWorkSec(item);
           const moveLeft = hs.isPreview ? getEffSubWorkSec(item) : hs.subSecLeft;
           elTimerDisplay.textContent = formatTime(moveLeft);
+          elMobileStickyTimer.textContent = formatTime(moveLeft);
           const ratio = moveTotal > 0 ? Math.max(0, Math.min(1, moveLeft / moveTotal)) : 0;
           elTimerRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
           elHiitSubBadge.classList.remove("hidden");
@@ -2272,6 +2444,7 @@
       }
       elHiitSubBadge.classList.add("hidden");
       elTimerDisplay.textContent = formatTime(timeLeft);
+      elMobileStickyTimer.textContent = formatTime(timeLeft);
       const ratio = totalPhaseSec > 0 ? Math.max(0, Math.min(1, timeLeft / totalPhaseSec)) : 0;
       elTimerRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
     }
@@ -2286,6 +2459,7 @@
           ? "prog-week-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#B83E25] text-white transition cursor-pointer"
           : "prog-week-btn px-3 py-1 rounded-lg text-xs font-semibold bg-[#F6F9F7] text-[#0F1A16] border border-[#D2DDD7] hover:bg-[#E9F0EC] transition cursor-pointer";
       });
+      renderSettingsSummary();
       document.querySelectorAll(".cardio-mode-btn").forEach((btn) => {
         const m = btn.getAttribute("data-cardio");
         const active = m === cardioMode;
@@ -2299,6 +2473,7 @@
       const dayKey = WEEK_KEYS.includes(currentKey) ? currentKey : "T2";
       elHabitDayLabel.textContent = `Đòn bẩy giảm cân (${DAY_CONFIG[dayKey].title}):`;
       const h = dailyHabits[dayKey] || {};
+      renderSettingsSummary();
       const labels = {
         deficit: "Thâm hụt 300–400 kcal",
         protein: "Đủ đạm 1.6–2g/kg",
@@ -2314,7 +2489,110 @@
       });
     }
 
+
+    function applyTheme() {
+      document.body.classList.toggle("dark-mode", !!darkMode);
+      btnThemeToggle.setAttribute("aria-pressed", String(!!darkMode));
+      btnThemeToggle.textContent = darkMode ? "Giao diện: Tối" : "Giao diện: Sáng";
+    }
+
+    function renderMetronomeBtn() {
+      btnMetronomeToggle.setAttribute("aria-pressed", String(!!metronomeEnabled));
+      btnMetronomeToggle.textContent = metronomeEnabled ? "Nhịp 1-2-3: Bật" : "Nhịp 1-2-3: Tắt";
+      btnMetronomeToggle.className = metronomeEnabled
+        ? "px-3 py-2 rounded-xl bg-[#B83E25] hover:bg-[#962F1A] text-white text-xs font-bold transition cursor-pointer"
+        : "px-3 py-2 rounded-xl border border-[#C6D3CC] bg-white hover:bg-[#EEF2EF] text-xs font-bold text-[#0F1A16] transition cursor-pointer";
+    }
+
+    function renderWristSafeBtn() {
+      btnWristSafeToggle.setAttribute("aria-pressed", String(!!wristSafeMode));
+      btnWristSafeToggle.textContent = wristSafeMode ? "Bảo vệ cổ tay: Bật ✓" : "Bảo vệ cổ tay: Tắt";
+      btnWristSafeToggle.className = wristSafeMode
+        ? "px-3 py-1 rounded-lg text-xs font-bold bg-[#1A564C] text-white transition cursor-pointer"
+        : "px-3 py-1 rounded-lg text-xs font-bold border border-[#C6D3CC] bg-white text-[#2B3B35] hover:bg-[#EEF2EF] transition cursor-pointer";
+    }
+
+    function renderSettingsSummary() {
+      const modeNames = { standard: "Tiêu chuẩn", fatburn: "Đốt mỡ nâng cao", athlete: "Thể lực cao" };
+      const dayKey = WEEK_KEYS.includes(currentKey) ? currentKey : "T2";
+      const h = dailyHabits[dayKey] || {};
+      const hDone = ["deficit", "protein", "steps"].filter(k => !!h[k]).length;
+      const wristTxt = wristSafeMode ? " · Bảo vệ cổ tay" : "";
+      elSettingsSummaryPill.textContent = `Cài đặt tập luyện · Tuần ${progWeek} · ${modeNames[cardioMode] || "Thể lực cao"}${wristTxt} · ${hDone}/3 thói quen`;
+      elSettingsDrawer.classList.toggle("hidden", !settingsOpen);
+      btnToggleSettings.setAttribute("aria-expanded", String(settingsOpen));
+      elSettingsChevron.textContent = settingsOpen ? "Thu gọn ▴" : "Mở rộng ▾";
+    }
+
+    function renderMetricsTrendChart() {
+      if (bodyMetrics.length < 2) {
+        elMetricsChartWrap.classList.add("hidden");
+        return;
+      }
+      elMetricsChartWrap.classList.remove("hidden");
+      const series = [
+        { key: "glute",  color: "#B83E25" },
+        { key: "weight", color: "#1A564C" },
+        { key: "waist",  color: "#2563EB" },
+        { key: "thigh",  color: "#D97706" },
+        { key: "calf",   color: "#7C3AED" }
+      ];
+      const W = 420, H = 130, padX = 22, padY = 16;
+      const n = bodyMetrics.length;
+      let parts = [
+        `<line x1="${padX}" y1="${H - padY}" x2="${W - padX}" y2="${H - padY}" stroke="#C6D3CC" stroke-width="1" />`,
+        `<line x1="${padX}" y1="${H / 2}" x2="${W - padX}" y2="${H / 2}" stroke="#DDE6E1" stroke-width="1" stroke-dasharray="4 4" />`,
+        `<line x1="${padX}" y1="${padY}" x2="${W - padX}" y2="${padY}" stroke="#DDE6E1" stroke-width="1" stroke-dasharray="4 4" />`
+      ];
+
+      series.forEach((s) => {
+        const pts = [];
+        bodyMetrics.forEach((m, idx) => {
+          const val = parseFloat(m[s.key]);
+          if (!isNaN(val)) pts.push({ idx, val });
+        });
+        if (pts.length < 2) return;
+        let minV = Math.min(...pts.map(p => p.val));
+        let maxV = Math.max(...pts.map(p => p.val));
+        if (maxV - minV < 0.5) { minV -= 0.5; maxV += 0.5; }
+        const coords = pts.map((p) => {
+          const x = padX + (n > 1 ? (p.idx / (n - 1)) * (W - padX * 2) : 0);
+          const y = (H - padY) - ((p.val - minV) / (maxV - minV)) * (H - padY * 2);
+          return [x.toFixed(1), y.toFixed(1)];
+        });
+        const poly = coords.map(c => c.join(",")).join(" ");
+        parts.push(`<polyline points="${poly}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />`);
+        coords.forEach(([cx, cy]) => {
+          parts.push(`<circle cx="${cx}" cy="${cy}" r="3.2" fill="${s.color}" />`);
+        });
+      });
+
+      const firstDate = bodyMetrics[0].date || "";
+      const lastDate = bodyMetrics[n - 1].date || "";
+      parts.push(`<text x="${padX}" y="${H - 3}" font-size="9" font-weight="700" fill="#42544D">${firstDate}</text>`);
+      parts.push(`<text x="${W - padX}" y="${H - 3}" text-anchor="end" font-size="9" font-weight="700" fill="#42544D">${lastDate}</text>`);
+      elMetricsTrendSvg.innerHTML = parts.join("");
+    }
+
+    function renderWeeklyHistory() {
+      const totalHistKcal = weeklyHistory.reduce((acc, w) => acc + (Number(w.totalKcal) || 0), 0);
+      elStreakBadge.textContent = `${weeklyHistory.length} tuần · ${totalHistKcal.toLocaleString("vi-VN")} kcal`;
+      elWeeklyHistoryList.innerHTML = "";
+      if (!weeklyHistory.length) {
+        elWeeklyHistoryList.innerHTML = '<p class="text-xs text-[#42544D] italic">Chưa lưu tuần nào. Khi xong tuần, bấm "Lưu &amp; Tuần mới" ở lịch 7 ngày để tích lũy lịch sử!</p>';
+        return;
+      }
+      [...weeklyHistory].reverse().forEach((wh) => {
+        const div = document.createElement("div");
+        div.className = "flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#F6F9F7] border border-[#D2DDD7]";
+        div.innerHTML = `<span class="font-bold text-[#0F1A16]">${wh.weekLabel} (${wh.date})</span><span class="font-bold text-[#1A564C] tabular-nums">${wh.daysDone}/7 ngày · ~${Number(wh.totalKcal || 0).toLocaleString("vi-VN")} kcal</span>`;
+        elWeeklyHistoryList.appendChild(div);
+      });
+    }
+
     function renderMetricsModal() {
+      renderMetricsTrendChart();
+      renderWeeklyHistory();
       elMetricsHistoryList.innerHTML = "";
       if (!bodyMetrics.length) {
         elMetricsSummaryDelta.classList.add("hidden");
@@ -2496,6 +2774,7 @@
       }
       elExerciseCue.textContent = displayCue;
       elNextUpText.textContent = "Tiếp theo: " + getNextLabel();
+      elMobileStickyPhase.textContent = elPhaseText.textContent;
       elMuscleFocusLabel.textContent = "Nhóm cơ: " + item.muscle;
 
       // Switch between Dedicated Live Animated HIIT Stage vs Standard Studio Stage
@@ -2550,11 +2829,15 @@
         iconPlay.classList.add("hidden");
         iconPause.classList.remove("hidden");
         playPauseText.textContent = "Tạm dừng";
+        btnMobilePlay.textContent = "⏸ Tạm dừng";
+        btnMobilePlay.className = "flex-1 py-2.5 px-3 rounded-xl bg-[#0F1A16] text-white text-xs font-extrabold shadow-sm cursor-pointer";
         btnPlayPause.className = "flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#0F1A16] hover:bg-[#22352E] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer";
       } else {
         iconPlay.classList.remove("hidden");
         iconPause.classList.add("hidden");
         playPauseText.textContent = phase === "done" ? "Tập lại từ đầu" : (timeLeft < totalPhaseSec ? "Tiếp tục" : "Bắt đầu tập");
+        btnMobilePlay.textContent = phase === "done" ? "↻ Tập lại" : (timeLeft < totalPhaseSec ? "▶ Tiếp tục" : "▶ Bắt đầu");
+        btnMobilePlay.className = "flex-1 py-2.5 px-3 rounded-xl bg-[#B83E25] text-white text-xs font-extrabold shadow-sm cursor-pointer";
         btnPlayPause.className = "flex-1 inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-[#B83E25] hover:bg-[#962F1A] text-white font-bold text-sm sm:text-base shadow-sm transition cursor-pointer";
       }
 
@@ -2872,7 +3155,136 @@
       });
     });
 
+
+    // v3 Event Listeners: Dark Mode, Metronome, Settings Drawer, Wrist-Safe Swap, Archive Week, Mobile Sticky Bar, Backup/Restore
+    btnThemeToggle.addEventListener("click", () => {
+      darkMode = !darkMode;
+      saveState();
+      applyTheme();
+    });
+
+    btnMetronomeToggle.addEventListener("click", () => {
+      metronomeEnabled = !metronomeEnabled;
+      saveState();
+      renderMetronomeBtn();
+      if (metronomeEnabled) playTone(740, 60, 0, "sine", 0.16);
+    });
+
+    btnToggleSettings.addEventListener("click", () => {
+      settingsOpen = !settingsOpen;
+      renderSettingsSummary();
+    });
+
+    btnWristSafeToggle.addEventListener("click", () => {
+      wristSafeMode = !wristSafeMode;
+      saveState();
+      renderWristSafeBtn();
+      renderSettingsSummary();
+      render();
+    });
+
+    btnArchiveWeek.addEventListener("click", () => {
+      let daysDone = 0;
+      let burned = 0;
+      WEEK_KEYS.forEach((k) => {
+        if (checkedDays[k]) {
+          daysDone++;
+          burned += calcDayKcal(DAY_CONFIG[k]);
+        }
+      });
+      const now = new Date();
+      const dateStr = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
+      weeklyHistory.push({ weekLabel: `Tuần ${progWeek}`, date: dateStr, daysDone, totalKcal: burned });
+      checkedDays = {};
+      dailyHabits = {};
+      progWeek = progWeek >= 4 ? 1 : (progWeek + 1);
+      saveState();
+      resetRoutine();
+      renderProgWeeks();
+      renderHabits();
+      renderWeek();
+      speakCoach(`Đã lưu kết quả tuần vừa rồi và chuyển sang Tuần ${progWeek}! Bắt đầu tuần mới thật bùng nổ nhé!`);
+    });
+
+    btnMobilePlay.addEventListener("click", togglePlayPause);
+    btnMobileAdd15.addEventListener("click", () => {
+      if (phase === "done") return;
+      timeLeft += 15;
+      totalPhaseSec = Math.max(totalPhaseSec, timeLeft);
+      renderTimerOnly();
+    });
+    btnMobileSkip.addEventListener("click", () => { if (phase !== "done") advanceInterval(); });
+
+    btnExportBackup.addEventListener("click", () => {
+      try {
+        const payload = {
+          version: "3.0",
+          exportedAt: new Date().toISOString(),
+          checkedDays, progWeek, cardioMode, userWeightKg,
+          dailyHabits, bodyMetrics, feelLogs, weeklyHistory,
+          darkMode, metronomeEnabled, wristSafeMode
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        const d = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `tap-tai-nha-backup-${d}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        elBackupStatusMsg.textContent = "✓ Đã tải tệp sao lưu thành công!";
+        elBackupStatusMsg.classList.remove("hidden");
+      } catch (err) {
+        elBackupStatusMsg.textContent = "Không thể xuất tệp trên trình duyệt này.";
+        elBackupStatusMsg.classList.remove("hidden");
+      }
+    });
+
+    inputImportBackup.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || ""));
+          if (!parsed || typeof parsed !== "object") throw new Error("Invalid");
+          if (parsed.checkedDays && typeof parsed.checkedDays === "object") checkedDays = parsed.checkedDays;
+          if (typeof parsed.progWeek === "number" && PROG_WEEKS[parsed.progWeek]) progWeek = parsed.progWeek;
+          if (["standard", "fatburn", "athlete"].includes(parsed.cardioMode)) cardioMode = parsed.cardioMode;
+          if (typeof parsed.userWeightKg === "number" && parsed.userWeightKg >= 30 && parsed.userWeightKg <= 150) userWeightKg = parsed.userWeightKg;
+          if (parsed.dailyHabits && typeof parsed.dailyHabits === "object") dailyHabits = parsed.dailyHabits;
+          if (Array.isArray(parsed.bodyMetrics)) bodyMetrics = parsed.bodyMetrics;
+          if (parsed.feelLogs && typeof parsed.feelLogs === "object") feelLogs = parsed.feelLogs;
+          if (Array.isArray(parsed.weeklyHistory)) weeklyHistory = parsed.weeklyHistory;
+          if (typeof parsed.darkMode === "boolean") darkMode = parsed.darkMode;
+          if (typeof parsed.metronomeEnabled === "boolean") metronomeEnabled = parsed.metronomeEnabled;
+          if (typeof parsed.wristSafeMode === "boolean") wristSafeMode = parsed.wristSafeMode;
+          saveState();
+          applyTheme();
+          renderMetronomeBtn();
+          renderWristSafeBtn();
+          renderProgWeeks();
+          renderHabits();
+          render();
+          renderWeek();
+          renderMetricsModal();
+          elBackupStatusMsg.textContent = "✓ Khôi phục dữ liệu thành công!";
+          elBackupStatusMsg.classList.remove("hidden");
+        } catch (err) {
+          elBackupStatusMsg.textContent = "Tệp sao lưu không hợp lệ, vui lòng chọn đúng file .json đã xuất.";
+          elBackupStatusMsg.classList.remove("hidden");
+        }
+        inputImportBackup.value = "";
+      };
+      reader.readAsText(file);
+    });
+
     // Boot
+    applyTheme();
+    renderMetronomeBtn();
+    renderWristSafeBtn();
     renderProgWeeks();
     renderHabits();
     render();
