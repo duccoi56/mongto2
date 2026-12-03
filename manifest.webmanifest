@@ -1,14 +1,16 @@
 {
+  "id": "./",
   "name": "Đồng Hồ Tập Tại Nhà — Lịch 7 Ngày",
   "short_name": "Tập Tại Nhà",
-  "description": "Ứng dụng đồng hồ tập luyện 7 ngày tại nhà với thảm và 2 tạ đơn 4kg — nở mông, thon đùi & bắp chân, có minh họa động và âm bíp.",
+  "description": "Ứng dụng đồng hồ tập luyện 7 ngày tại nhà với thảm và 2 tạ đơn 4kg — nở mông, thon đùi & bắp chân, giải phẫu động, giọng HLV và chạy 100% offline.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F2F5F3",
-  "theme_color": "#C84B31",
+  "background_color": "#ECF1ED",
+  "theme_color": "#B83E25",
   "lang": "vi",
+  "categories": ["fitness", "health", "lifestyle"],
   "icons": [
     {
       "src": "./icon-192.png",
