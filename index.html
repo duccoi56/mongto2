@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Đồng Hồ Tập Tại Nhà 7 Ngày · v3.5 Pro — Giải Phẫu Động · Calo MET · Tiến Độ</title>
+  <title>Đồng Hồ Tập Tại Nhà 7 Ngày · v4.0 Pro — Giải Phẫu Động · Tự Điều Tiết · Heatmap · Lịch .ics</title>
   <meta name="description" content="Ứng dụng đồng hồ tập luyện 7 ngày tại nhà với thảm và 2 tạ đơn 4kg — nở mông, thon đùi &amp; bắp chân, ảnh giải phẫu động, giọng HLV tiếng Việt, tính calo chuẩn MET và chạy 100% offline.">
   <meta name="theme-color" content="#B83E25">
   <meta name="mobile-web-app-capable" content="yes">
@@ -258,7 +258,9 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 280px;
+      width: min(312px, calc(100vw - 24px));
+      max-height: calc(100vh - 82px);
+      overflow-y: auto;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
@@ -1872,6 +1874,382 @@
       line-height: 1.55;
     }
 
+    /* ==========================================================================
+       v4.0 PRO COMPONENTS: AUTO-REGULATION, PREP SCRIM, CUSTOMIZER, WHR, HEATMAP, ICS
+       ========================================================================== */
+    .rest-scrim.is-prep {
+      background: rgba(15, 31, 26, 0.90);
+    }
+    .rest-scrim-count {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #F8C97F;
+      margin: 2px 0;
+    }
+
+    /* Auto-Regulation Smart Recovery Banner */
+    .autoreg-banner {
+      border-radius: var(--radius-lg);
+      background: var(--amber-soft);
+      border: 1.5px solid var(--amber-border);
+      padding: 13px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      animation: fadeIn 0.2s ease-out;
+    }
+    .autoreg-content {
+      flex: 1 1 280px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .autoreg-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--amber-ink);
+    }
+    .autoreg-desc {
+      font-size: 12px;
+      color: var(--ink-2);
+      line-height: 1.48;
+    }
+    .autoreg-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .autoreg-btn {
+      padding: 8px 12px;
+      border-radius: 11px;
+      background: var(--amber);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      transition: opacity 0.15s ease;
+    }
+    .autoreg-btn:hover { opacity: 0.9; }
+    .autoreg-btn.is-added { background: var(--teal); }
+    body.dark-mode .autoreg-btn.is-added { color: #0B1612; }
+
+    /* Popover Mini Control Groups */
+    .pop-control-group {
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      margin-bottom: 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pop-control-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pop-mini-seg {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .pop-mini-btn {
+      padding: 5px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.14s ease;
+    }
+    .pop-mini-btn.is-active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #FFFFFF;
+    }
+    body.dark-mode .pop-mini-btn.is-active { color: #0B1612; }
+    .pop-select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    /* Exercise Customizer Trigger & Stepper */
+    .cue-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-custom-ex {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 11px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .btn-custom-ex:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .btn-custom-ex.is-modified {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-ink);
+    }
+
+    .weight-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .w-chip {
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink-2);
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .w-chip:hover { border-color: var(--accent); }
+    .w-chip.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-soft);
+    }
+    .stepper-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .step-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:hover { background: var(--surface-3); }
+    .step-val {
+      min-width: 56px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    /* WHR Ratio Insight Card */
+    .whr-card {
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .whr-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .whr-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .whr-num { font-size: 20px; font-weight: 800; color: var(--ink); }
+    .whr-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .whr-badge.is-warn { background: var(--amber-soft); color: var(--amber-ink); }
+    .whr-scale {
+      position: relative;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1A5E52 0%, #3EB89F 42%, #E99B38 72%, #C84B31 100%);
+    }
+    .whr-pointer {
+      position: absolute;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 3px solid var(--ink);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      transition: left 0.3s ease;
+    }
+    .whr-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--mute);
+    }
+
+    /* 12-Week Activity Heatmap & 4-Stat Grid */
+    .stat-quad {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 520px) { .stat-quad { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .stat-tile.is-compact { padding: 10px 11px; }
+    .stat-tile.is-compact .stat-tile-val { font-size: 17px; }
+
+    .heatmap-card {
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .heatmap-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .heatmap-body {
+      display: flex;
+      align-items: stretch;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .hm-day-labels {
+      display: grid;
+      grid-template-rows: repeat(7, 18px);
+      gap: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--mute);
+      align-items: center;
+    }
+    .hm-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(14px, 1fr));
+      grid-template-rows: repeat(7, 18px);
+      grid-auto-flow: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .hm-cell {
+      width: 100%;
+      height: 18px;
+      border-radius: 5px;
+      background: var(--surface-3);
+      border: 1px solid var(--line-soft);
+      transition: transform 0.12s ease;
+    }
+    .hm-cell:hover { transform: scale(1.18); z-index: 2; }
+    .hm-cell.lvl-1 { background: #B8E1D7; border-color: #96CFC2; }
+    .hm-cell.lvl-2 { background: #4EB39E; border-color: #3B9C88; }
+    .hm-cell.lvl-3 { background: #1A5E52; border-color: #13483F; }
+    body.dark-mode .hm-cell.lvl-1 { background: #19453B; border-color: #245E50; }
+    body.dark-mode .hm-cell.lvl-2 { background: #267865; border-color: #32947D; }
+    body.dark-mode .hm-cell.lvl-3 { background: #3EB89F; border-color: #5CD0B8; }
+    .hm-cell.is-today { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .hm-cell.is-future { opacity: 0.35; pointer-events: none; }
+    .hm-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--mute);
+    }
+    .hm-legend {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .hm-swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* Feel Log Chips */
+    .feel-log-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .feel-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--teal-border);
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .feel-pill.is-leg {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber-ink);
+    }
+
+    /* Calendar (.ics) Export Card */
+    .ics-card {
+      border-radius: 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .ics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 460px) { .ics-grid { grid-template-columns: 1fr; } }
+
     /* Toast Notification */
     .toast {
       position: fixed;
@@ -1982,9 +2360,9 @@
           <span class="btn-lbl">Cài app</span>
         </button>
 
-        <!-- Clean Floating Audio & Coach Popover -->
-        <div id="audioPopover" class="popover-panel hidden" role="region" aria-label="Cài đặt âm thanh và huấn luyện viên">
-          <p class="popover-title">Âm thanh &amp; Giọng HLV</p>
+        <!-- Clean Floating Audio, Prep & Coach Popover -->
+        <div id="audioPopover" class="popover-panel hidden" role="region" aria-label="Cài đặt âm thanh, chuẩn bị và huấn luyện viên">
+          <p class="popover-title">Âm thanh · Chuẩn bị · HLV</p>
           <div class="switch-row">
             <div class="switch-info">
               <span class="switch-label">Giọng HLV Tiếng Việt</span>
@@ -2006,11 +2384,52 @@
             </div>
             <button id="btnMetronomeToggle" type="button" class="toggle-pill" aria-pressed="false" aria-label="Bật tắt nhịp tích tắc 1-2-3"></button>
           </div>
+          <div class="switch-row">
+            <div class="switch-info">
+              <span class="switch-label">Rung phản hồi (Haptic)</span>
+              <span class="switch-desc">Rung nhẹ ở 3-2-1 &amp; lúc đổi bên</span>
+            </div>
+            <button id="btnHapticToggle" type="button" class="toggle-pill" aria-pressed="true" aria-label="Bật tắt rung phản hồi"></button>
+          </div>
+
+          <div class="pop-control-group">
+            <div class="pop-control-head">
+              <span class="switch-label">Đếm ngược chuẩn bị</span>
+              <span class="switch-desc" style="margin:0;">Vào thảm trước hiệp 1</span>
+            </div>
+            <div class="pop-mini-seg" role="group" aria-label="Chọn giây chuẩn bị">
+              <button type="button" class="prep-sec-btn pop-mini-btn" data-prep="0">Tắt</button>
+              <button type="button" class="prep-sec-btn pop-mini-btn is-active" data-prep="5">5s</button>
+              <button type="button" class="prep-sec-btn pop-mini-btn" data-prep="8">8s</button>
+              <button type="button" class="prep-sec-btn pop-mini-btn" data-prep="10">10s</button>
+            </div>
+          </div>
+
+          <div class="pop-control-group">
+            <div class="pop-control-head">
+              <span class="switch-label">Tốc độ giọng HLV</span>
+              <span id="voiceRateDisplay" class="switch-desc tabular-nums" style="margin:0;">1.0×</span>
+            </div>
+            <div class="pop-mini-seg" role="group" aria-label="Chọn tốc độ giọng đọc">
+              <button type="button" class="vrate-btn pop-mini-btn" data-rate="0.9">0.9×</button>
+              <button type="button" class="vrate-btn pop-mini-btn is-active" data-rate="1.0">1.0×</button>
+              <button type="button" class="vrate-btn pop-mini-btn" data-rate="1.1">1.1×</button>
+              <button type="button" class="vrate-btn pop-mini-btn" data-rate="1.2">1.2×</button>
+            </div>
+          </div>
+
+          <div class="pop-control-group">
+            <label for="selVoice" class="switch-label">Giọng đọc trên thiết bị</label>
+            <select id="selVoice" class="pop-select">
+              <option value="">Tự động (Tiếng Việt tối ưu)</option>
+            </select>
+          </div>
+
           <button id="btnTestBeep" type="button" class="popover-test-btn">
             <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
               <polygon points="5 3 19 12 5 21 5 3"></polygon>
             </svg>
-            Thử giọng HLV &amp; âm bíp
+            Thử giọng HLV, bíp &amp; rung
           </button>
         </div>
       </div>
@@ -2119,6 +2538,18 @@
             <button type="button" data-routine="stretch" class="routine-pill">Giãn Cơ Bắp Chân</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Smart Auto-Regulation Recovery Alert (triggers when 2 recent sessions logged leg/calf tension) -->
+    <section id="autoRegBanner" class="autoreg-banner hidden" aria-live="polite">
+      <div class="autoreg-content">
+        <p class="autoreg-title">⚠ Tự điều tiết thông minh: 2 buổi gần nhất bạn báo đùi / bắp chân hơi căng</p>
+        <p class="autoreg-desc">Gợi ý buổi nay: kiểm tra ống đồng vuông góc 90° ở Hip Thrust, đạp phẳng gót (không nhón gót), đẩy hông sâu hơn ở RDL và xả cơ bắp chân cuối buổi.</p>
+      </div>
+      <div class="autoreg-actions">
+        <button id="btnAddBonusCooldown" type="button" class="autoreg-btn">+ Thêm 2p giãn bắp chân cuối buổi</button>
+        <button id="btnDismissAutoReg" type="button" class="modal-close" style="width:30px;height:30px;" aria-label="Ẩn gợi ý">✕</button>
       </div>
     </section>
 
@@ -2236,9 +2667,10 @@
               <img id="exerciseImg" src="" alt="Ảnh giải phẫu tư thế bài tập">
             </div>
 
-            <!-- Zero-Shift Frosted Rest / Switch Overlay -->
+            <!-- Zero-Shift Frosted Prep / Rest / Switch Overlay -->
             <div id="restOverlay" class="rest-scrim hidden" role="status" aria-live="polite">
               <p id="restOverlaySub" class="rest-scrim-sub">Hít thở sâu &amp; thả lỏng chân</p>
+              <p id="restOverlayCount" class="rest-scrim-count tabular-nums hidden">5</p>
               <p id="restOverlayTitle" class="rest-scrim-title">NGHỈ GIỮA HIỆP</p>
               <p id="restNextHint" class="rest-scrim-next">Tiếp theo: Hiệp 2</p>
             </div>
@@ -2278,7 +2710,10 @@
           <div class="cue-box">
             <div class="cue-head">
               <span class="cue-title">Hướng dẫn kỹ thuật chuẩn</span>
-              <span id="repTarget" class="rep-badge tabular-nums">15–20 lần/bên</span>
+              <div class="cue-head-right">
+                <span id="repTarget" class="rep-badge tabular-nums">15–20 lần/bên</span>
+                <button id="btnCustomEx" type="button" class="btn-custom-ex" title="Tùy chỉnh mức tạ, số hiệp và thời gian bài này">⚙ Tùy chỉnh</button>
+              </div>
             </div>
             <p id="setupTipBadge" class="setup-tip hidden"></p>
             <p id="exerciseCue" class="cue-text"></p>
@@ -2351,14 +2786,37 @@
       </div>
 
       <div class="modal-tabs" role="tablist">
-        <button type="button" class="modal-tab is-active" data-mtab="body" role="tab" aria-selected="true">5 Số đo</button>
-        <button type="button" class="modal-tab" data-mtab="history" role="tab" aria-selected="false">Lịch sử tuần</button>
-        <button type="button" class="modal-tab" data-mtab="backup" role="tab" aria-selected="false">Sao lưu</button>
+        <button type="button" class="modal-tab is-active" data-mtab="body" role="tab" aria-selected="true">5 Số đo &amp; WHR</button>
+        <button type="button" class="modal-tab" data-mtab="history" role="tab" aria-selected="false">Chuỗi &amp; Lịch sử</button>
+        <button type="button" class="modal-tab" data-mtab="backup" role="tab" aria-selected="false">Lịch .ics &amp; Lưu</button>
       </div>
 
-      <!-- TAB 1: Body Metrics -->
+      <!-- TAB 1: Body Metrics & WHR -->
       <div id="tabBody" style="display:flex;flex-direction:column;gap:14px;">
         <div id="metricsSummaryDelta" class="delta-grid hidden"></div>
+
+        <!-- WHR (Waist-to-Hip Ratio) Automatic Scientific Card -->
+        <div id="whrCard" class="whr-card hidden">
+          <div class="whr-top">
+            <div>
+              <p class="schedule-eyebrow" style="margin:0;">Tỷ lệ Eo / Mông (WHR)</p>
+              <div class="whr-val-row">
+                <span id="whrValue" class="whr-num tabular-nums">0.70</span>
+                <span id="whrDelta" class="tabular-nums" style="font-size:12px;font-weight:800;color:var(--teal);"></span>
+              </div>
+            </div>
+            <span id="whrBadge" class="whr-badge">Đồng hồ cát tối ưu</span>
+          </div>
+          <div class="whr-scale" aria-hidden="true">
+            <div id="whrPointer" class="whr-pointer" style="left:35%;"></div>
+          </div>
+          <div class="whr-ticks tabular-nums">
+            <span>0.60</span>
+            <span>0.72 (Tối ưu)</span>
+            <span>0.80 (Cân đối)</span>
+            <span>0.95</span>
+          </div>
+        </div>
 
         <div id="metricsChartWrap" class="chart-card hidden">
           <div class="chart-filter-row">
@@ -2390,28 +2848,94 @@
         </div>
       </div>
 
-      <!-- TAB 2: Archived Weekly History -->
+      <!-- TAB 2: 12-Week Activity Heatmap, Streaks, Feel Log & Archived Weeks -->
       <div id="tabHistory" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
-        <div class="stat-duo">
-          <div class="stat-tile">
-            <p class="stat-tile-lbl">Tổng số tuần đã lưu</p>
-            <p id="statTotalWeeks" class="stat-tile-val tabular-nums">0 tuần</p>
+        <div class="stat-quad">
+          <div class="stat-tile is-compact">
+            <p class="stat-tile-lbl">Chuỗi hiện tại</p>
+            <p id="statCurrentStreak" class="stat-tile-val is-teal tabular-nums">0 ngày</p>
           </div>
-          <div class="stat-tile">
-            <p class="stat-tile-lbl">Tổng calo tích lũy</p>
+          <div class="stat-tile is-compact">
+            <p class="stat-tile-lbl">Kỷ lục chuỗi</p>
+            <p id="statBestStreak" class="stat-tile-val tabular-nums">0 ngày</p>
+          </div>
+          <div class="stat-tile is-compact">
+            <p class="stat-tile-lbl">Buổi 12 tuần</p>
+            <p id="statSessions12w" class="stat-tile-val tabular-nums">0 buổi</p>
+          </div>
+          <div class="stat-tile is-compact">
+            <p class="stat-tile-lbl">Tổng calo lưu</p>
             <p id="statTotalKcal" class="stat-tile-val is-teal tabular-nums">0 kcal</p>
           </div>
         </div>
+
+        <!-- 12-Week Workout Heatmap -->
+        <div class="heatmap-card">
+          <div class="heatmap-head">
+            <span style="font-size:12px;font-weight:800;color:var(--ink);">Bản đồ nhiệt chuyên cần · 12 tuần gần nhất</span>
+            <div class="hm-legend">
+              <span>Ít</span>
+              <span class="hm-swatch" style="background:var(--surface-3);border:1px solid var(--line);"></span>
+              <span class="hm-swatch hm-cell lvl-1" style="width:11px;height:11px;"></span>
+              <span class="hm-swatch hm-cell lvl-2" style="width:11px;height:11px;"></span>
+              <span class="hm-swatch hm-cell lvl-3" style="width:11px;height:11px;"></span>
+              <span>Nhiều</span>
+            </div>
+          </div>
+          <div class="heatmap-body">
+            <div class="hm-day-labels" aria-hidden="true">
+              <span>T2</span><span></span><span>T4</span><span></span><span>T6</span><span></span><span>CN</span>
+            </div>
+            <div id="heatmapGrid" class="hm-grid" role="grid" aria-label="Bản đồ nhiệt 84 ngày tập luyện"></div>
+          </div>
+          <div class="hm-footer">
+            <span id="heatmapHoverInfo">Chạm vào từng ô để xem ngày &amp; mức tiêu thụ calo</span>
+            <span id="statTotalWeeks" class="tabular-nums" style="font-weight:700;">0 tuần đã chốt</span>
+          </div>
+        </div>
+
+        <!-- Recent Muscle Feel History -->
+        <div id="feelHistorySection" class="hidden">
+          <p class="schedule-eyebrow" style="margin-bottom:7px;">Nhật ký cảm nhận cơ gần đây (Tự điều tiết)</p>
+          <div id="feelHistoryList" class="feel-log-list"></div>
+        </div>
+
         <div>
-          <p class="schedule-eyebrow" style="margin-bottom:8px;">Chi tiết từng tuần</p>
+          <p class="schedule-eyebrow" style="margin-bottom:8px;">Các tuần đã chốt</p>
           <div id="weeklyHistoryList" class="list-stack"></div>
         </div>
       </div>
 
-      <!-- TAB 3: Backup & Restore -->
+      <!-- TAB 3: Smart Calendar (.ics) Export & JSON Backup -->
       <div id="tabBackup" class="hidden" style="display:flex;flex-direction:column;gap:14px;">
+        <div class="ics-card">
+          <div>
+            <p class="schedule-eyebrow" style="margin:0;color:var(--accent-ink);">Nhắc lịch tập thông minh · Không cần server</p>
+            <p style="font-size:13.5px;font-weight:800;color:var(--ink);margin-top:2px;">Xuất lịch 7 ngày sang Apple / Google Calendar (.ics)</p>
+            <p style="font-size:12px;color:var(--mute);margin-top:2px;line-height:1.45;">Tạo sẵn 7 sự kiện lặp hàng tuần (T2–CN) kèm đúng tên bài, thời lượng, ước tính calo và chuông nhắc trên điện thoại.</p>
+          </div>
+          <div class="ics-grid">
+            <label class="field-lbl">Giờ tập mỗi ngày<input id="inRemTime" type="time" value="18:00" class="field-input tabular-nums"></label>
+            <label class="field-lbl">Số tuần lặp
+              <select id="selRemWeeks" class="field-input">
+                <option value="4">4 tuần</option>
+                <option value="8" selected>8 tuần</option>
+                <option value="12">12 tuần</option>
+              </select>
+            </label>
+            <label class="field-lbl">Nhắc trước
+              <select id="selRemLead" class="field-input">
+                <option value="10">10 phút</option>
+                <option value="15" selected>15 phút</option>
+                <option value="30">30 phút</option>
+              </select>
+            </label>
+          </div>
+          <button id="btnExportIcs" type="button" class="field-submit" style="padding:11px 14px;">📅 Tải tệp lịch nhắc (.ics)</button>
+        </div>
+
         <div class="info-box">
-          Dữ liệu tập luyện, 5 số đo cơ thể và lịch sử các tuần được lưu an toàn ngay trên thiết bị của bạn. Xuất tệp <strong>.json</strong> định kỳ nếu bạn muốn chuyển sang điện thoại mới.
+          Dữ liệu tập luyện, mức tạ tùy chỉnh, 5 số đo cơ thể, bản đồ nhiệt và lịch sử các tuần được lưu an toàn ngay trên thiết bị. Xuất tệp <strong>.json</strong> định kỳ khi đổi điện thoại.
         </div>
         <div class="backup-actions">
           <button id="btnExportBackup" type="button" class="btn-block-teal">⬇ Tải file sao lưu (.json)</button>
@@ -2421,6 +2945,70 @@
           </label>
         </div>
         <p id="backupStatusMsg" class="hidden" style="font-size:12.5px;font-weight:700;color:var(--teal);"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Workout Editor Modal (Per-Exercise Weight / Sets / Work / Rest) -->
+  <div id="customExModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="customExTitle">
+    <div class="modal-box is-sm">
+      <div class="modal-head">
+        <div>
+          <h2 id="customExTitle" class="modal-title">Tùy chỉnh thông số bài tập</h2>
+          <p id="customExNameSub" class="modal-sub">Điều chỉnh mức tạ, số hiệp và thời gian theo thể lực</p>
+        </div>
+        <button id="btnCloseCustomEx" type="button" class="modal-close" aria-label="Đóng">✕</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <span class="schedule-eyebrow" style="margin:0;">Mức tạ đang tập (kg)</span>
+        <div id="customWeightChips" class="weight-chips">
+          <button type="button" class="w-chip" data-w="0">0kg</button>
+          <button type="button" class="w-chip" data-w="2">2kg</button>
+          <button type="button" class="w-chip" data-w="4">4kg</button>
+          <button type="button" class="w-chip" data-w="6">6kg</button>
+          <button type="button" class="w-chip" data-w="8">8kg</button>
+          <button type="button" class="w-chip" data-w="10">10kg</button>
+          <button type="button" class="w-chip" data-w="12">12kg</button>
+        </div>
+        <label class="field-lbl" style="flex-direction:row;align-items:center;justify-content:space-between;gap:10px;margin-top:2px;">
+          <span>Hoặc nhập tổng tạ tùy ý (kg):</span>
+          <input id="inCustomWeight" type="number" step="0.5" min="0" max="60" placeholder="Để trống = mặc định" class="field-input tabular-nums" style="width:130px;padding:6px 9px;">
+        </label>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="stepper-row">
+          <span id="lblCustomSets" class="switch-label">Số hiệp</span>
+          <div class="stepper-ctrl">
+            <button id="btnSetsMinus" type="button" class="step-btn" aria-label="Giảm hiệp">−</button>
+            <span id="valCustomSets" class="step-val tabular-nums">3</span>
+            <button id="btnSetsPlus" type="button" class="step-btn" aria-label="Tăng hiệp">+</button>
+          </div>
+        </div>
+        <div class="stepper-row">
+          <span id="lblCustomWork" class="switch-label">Giây tập / hiệp</span>
+          <div class="stepper-ctrl">
+            <button id="btnWorkMinus" type="button" class="step-btn" aria-label="Giảm giây tập">−</button>
+            <span id="valCustomWork" class="step-val tabular-nums">45s</span>
+            <button id="btnWorkPlus" type="button" class="step-btn" aria-label="Tăng giây tập">+</button>
+          </div>
+        </div>
+        <div class="stepper-row">
+          <span class="switch-label">Giây nghỉ giữa hiệp</span>
+          <div class="stepper-ctrl">
+            <button id="btnRestMinus" type="button" class="step-btn" aria-label="Giảm giây nghỉ">−</button>
+            <span id="valCustomRest" class="step-val tabular-nums">35s</span>
+            <button id="btnRestPlus" type="button" class="step-btn" aria-label="Tăng giây nghỉ">+</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="customExPreview" class="info-box tabular-nums" style="padding:9px 12px;font-weight:700;"></p>
+
+      <div class="backup-actions">
+        <button id="btnResetCustomEx" type="button" class="btn-block-outline">Khôi phục mặc định</button>
+        <button id="btnSaveCustomEx" type="button" class="btn-block-teal">✓ Áp dụng cho bài này</button>
       </div>
     </div>
   </div>
@@ -3025,7 +3613,7 @@
 
     function mk(key, idx, override = {}) {
       const base = EX[key];
-      return { ...base, ...override, id: `${key}_${idx}`, name: `${idx}. ${override.name || base.name}` };
+      return { ...base, ...override, exKey: key, id: `${key}_${idx}`, name: `${idx}. ${override.name || base.name}` };
     }
 
     const DAY_CONFIG = {
@@ -3078,9 +3666,24 @@
 
     const WEEK_KEYS = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
 
+    function toLocalDateISO(d) {
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+    function formatDateVN(d) {
+      return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}/${d.getFullYear()}`;
+    }
     function getTodayKey() {
       const map = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
       return map[new Date().getDay()] || "T2";
+    }
+    function getDateISOForCurrentWeekDay(dayKey) {
+      const idx = WEEK_KEYS.indexOf(dayKey);
+      if (idx < 0) return toLocalDateISO(new Date());
+      const now = new Date();
+      const jsDay = now.getDay(); // 0=Sun..6=Sat
+      const mondayOffset = jsDay === 0 ? -6 : (1 - jsDay);
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + mondayOffset + idx);
+      return toLocalDateISO(target);
     }
     const TODAY_KEY = getTodayKey();
 
@@ -3093,7 +3696,7 @@
         .replace(/'/g, "&#39;");
     }
 
-    // Application State
+    // Application State (v4.0 Pro)
     let currentKey = TODAY_KEY;
     let progWeek = 1;
     let cardioMode = "athlete";
@@ -3102,16 +3705,20 @@
     let stepIndex = 0;
     let currentSet = 1;
     let currentSide = "left";
-    let phase = "work"; // "work" | "switch" | "rest" | "done"
+    let phase = "work"; // "prep" | "work" | "switch" | "rest" | "done"
     let timeLeft = 35;
     let totalPhaseSec = 35;
-    let hiitSegDurs = []; // Exact duration of each sub-segment in current HIIT round (makes +15s 100% exact)
+    let hiitSegDurs = [];
     let isRunning = false;
     let timerId = null;
     let phaseEndAt = 0;
     let lastTickSec = -1;
     let soundEnabled = true;
     let voiceEnabled = true;
+    let hapticEnabled = true;
+    let prepSec = 5;
+    let voiceRate = 1.0;
+    let voiceName = "";
     let audioCtx = null;
     let wakeLockSentinel = null;
     let viewMode = "anim";
@@ -3120,6 +3727,14 @@
     let dailyHabits = {};
     let bodyMetrics = [];
     let feelLogs = {};
+    let feelHistory = []; // [{ dateISO, date, dayKey, feel }]
+    let completedDates = {}; // { "YYYY-MM-DD": { dayKey, kcal, min } }
+    let customExOverrides = {}; // { [exKey]: { weightKg?, sets?, workSec?, subWorkSec?, restSec? } }
+    let autoCooldownAdded = false;
+    let autoRegDismissed = false;
+    let reminderTime = "18:00";
+    let reminderWeeks = 8;
+    let reminderLeadMin = 15;
     let weeklyHistory = [];
     let darkMode = false;
     let metronomeEnabled = false;
@@ -3136,6 +3751,8 @@
     let hiitPoseToggle = false;
     let hiitPoseIntervalId = null;
     let toastTimerId = null;
+    let editingExItem = null;
+    let draftCustom = { weightKg: "", sets: 3, workSec: 45, restSec: 35 };
 
     const STORAGE_KEY = "workout_timer_mong_chan_v7";
     const LEGACY_KEYS = ["workout_timer_mong_chan_v6", "workout_timer_mong_chan_v5", "workout_timer_mong_chan_v4", "workout_timer_mong_chan_v3"];
@@ -3155,6 +3772,9 @@
         if (parsed && typeof parsed.dailyHabits === "object" && parsed.dailyHabits) dailyHabits = parsed.dailyHabits;
         if (parsed && Array.isArray(parsed.bodyMetrics)) bodyMetrics = parsed.bodyMetrics;
         if (parsed && typeof parsed.feelLogs === "object" && parsed.feelLogs) feelLogs = parsed.feelLogs;
+        if (parsed && Array.isArray(parsed.feelHistory)) feelHistory = parsed.feelHistory;
+        if (parsed && typeof parsed.completedDates === "object" && parsed.completedDates) completedDates = parsed.completedDates;
+        if (parsed && typeof parsed.customExOverrides === "object" && parsed.customExOverrides) customExOverrides = parsed.customExOverrides;
         if (parsed && typeof parsed.userWeightKg === "number" && parsed.userWeightKg >= 30 && parsed.userWeightKg <= 150) userWeightKg = parsed.userWeightKg;
         if (parsed && Array.isArray(parsed.weeklyHistory)) weeklyHistory = parsed.weeklyHistory;
         if (parsed && typeof parsed.darkMode === "boolean") darkMode = parsed.darkMode;
@@ -3162,6 +3782,13 @@
         if (parsed && typeof parsed.wristSafeMode === "boolean") wristSafeMode = parsed.wristSafeMode;
         if (parsed && typeof parsed.soundEnabled === "boolean") soundEnabled = parsed.soundEnabled;
         if (parsed && typeof parsed.voiceEnabled === "boolean") voiceEnabled = parsed.voiceEnabled;
+        if (parsed && typeof parsed.hapticEnabled === "boolean") hapticEnabled = parsed.hapticEnabled;
+        if (parsed && [0, 5, 8, 10].includes(parsed.prepSec)) prepSec = parsed.prepSec;
+        if (parsed && typeof parsed.voiceRate === "number" && parsed.voiceRate >= 0.8 && parsed.voiceRate <= 1.3) voiceRate = parsed.voiceRate;
+        if (parsed && typeof parsed.voiceName === "string") voiceName = parsed.voiceName;
+        if (parsed && typeof parsed.reminderTime === "string" && /^\d{2}:\d{2}$/.test(parsed.reminderTime)) reminderTime = parsed.reminderTime;
+        if (parsed && [4, 8, 12].includes(Number(parsed.reminderWeeks))) reminderWeeks = Number(parsed.reminderWeeks);
+        if (parsed && [10, 15, 30].includes(Number(parsed.reminderLeadMin))) reminderLeadMin = Number(parsed.reminderLeadMin);
       }
     } catch (e) {}
 
@@ -3169,7 +3796,9 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           checkedDays, progWeek, cardioMode, userWeightKg, dailyHabits, bodyMetrics, feelLogs,
-          weeklyHistory, darkMode, metronomeEnabled, wristSafeMode, soundEnabled, voiceEnabled
+          feelHistory, completedDates, customExOverrides, weeklyHistory, darkMode, metronomeEnabled,
+          wristSafeMode, soundEnabled, voiceEnabled, hapticEnabled, prepSec, voiceRate, voiceName,
+          reminderTime, reminderWeeks, reminderLeadMin
         }));
       } catch (e) {}
     }
@@ -3183,7 +3812,11 @@
       toastTimerId = setTimeout(() => el.classList.remove("is-shown"), 2600);
     }
 
-    // Dynamic Effective Exercise Calculations
+    // Dynamic Effective Exercise Calculations (with Per-Exercise Custom Overrides)
+    function getExOverride(item) {
+      return (item && item.exKey && customExOverrides[item.exKey]) ? customExOverrides[item.exKey] : null;
+    }
+
     function getSubSteps(item) {
       let base = HIIT_SUBSTEPS_4;
       if (item.subStepsKey === "6") base = HIIT_SUBSTEPS_6;
@@ -3194,7 +3827,7 @@
       });
     }
 
-    function getEffSets(item) {
+    function getBaseSets(item) {
       if (cardioMode === "athlete") {
         if (typeof item.athleteSets === "number") return item.athleteSets;
         if (typeof item.fatBurnSets === "number") return item.fatBurnSets;
@@ -3203,9 +3836,21 @@
       return item.sets;
     }
 
-    function getEffSubWorkSec(item) {
+    function getEffSets(item) {
+      const ov = getExOverride(item);
+      if (ov && typeof ov.sets === "number" && ov.sets >= 1 && ov.sets <= 12) return ov.sets;
+      return getBaseSets(item);
+    }
+
+    function getBaseSubWorkSec(item) {
       if (cardioMode === "athlete" && typeof item.athleteSubWorkSec === "number") return item.athleteSubWorkSec;
       return item.subWorkSec || 40;
+    }
+
+    function getEffSubWorkSec(item) {
+      const ov = getExOverride(item);
+      if (ov && typeof ov.subWorkSec === "number" && ov.subWorkSec >= 15 && ov.subWorkSec <= 90) return ov.subWorkSec;
+      return getBaseSubWorkSec(item);
     }
 
     function getEffSubTransSec(item) {
@@ -3213,7 +3858,7 @@
       return item.subTransSec || 0;
     }
 
-    function getEffWorkSec(item) {
+    function getBaseWorkSec(item) {
       if (cardioMode === "athlete" && typeof item.athleteWorkSec === "number") return item.athleteWorkSec;
       if (cardioMode === "fatburn" && typeof item.fatBurnWorkSec === "number") return item.fatBurnWorkSec;
       const pw = PROG_WEEKS[progWeek] || PROG_WEEKS[1];
@@ -3221,11 +3866,42 @@
       return item.workSec;
     }
 
-    function getEffRestSec(item) {
+    function getEffWorkSec(item) {
+      const ov = getExOverride(item);
+      if (item.isHiitCombo) {
+        if (ov && typeof ov.subWorkSec === "number") {
+          const subs = getSubSteps(item);
+          return subs.length * getEffSubWorkSec(item) + Math.max(0, subs.length - 1) * getEffSubTransSec(item);
+        }
+        return getBaseWorkSec(item);
+      }
+      if (ov && typeof ov.workSec === "number" && ov.workSec >= 15 && ov.workSec <= 600) return ov.workSec;
+      return getBaseWorkSec(item);
+    }
+
+    function getBaseRestSec(item) {
       const baseRest = (cardioMode === "athlete" && typeof item.athleteRestSec === "number") ? item.athleteRestSec : item.restSec;
       const pw = PROG_WEEKS[progWeek] || PROG_WEEKS[1];
       if (baseRest > 20 && !item.isStretch) return Math.max(20, baseRest + pw.restDelta);
       return baseRest;
+    }
+
+    function getEffRestSec(item) {
+      const ov = getExOverride(item);
+      if (ov && typeof ov.restSec === "number" && ov.restSec >= 0 && ov.restSec <= 180) return ov.restSec;
+      return getBaseRestSec(item);
+    }
+
+    function getEffEquip(item) {
+      const ov = getExOverride(item);
+      if (ov && ov.weightKg !== undefined && ov.weightKg !== null && ov.weightKg !== "") {
+        const w = Number(ov.weightKg);
+        if (!isNaN(w) && w >= 0) {
+          const prop = item.equip.includes("Ghế") ? " · Ghế sofa" : (item.equip.includes("Tường") ? " · Tường" : (item.equip.includes("Thảm") ? " · Thảm" : ""));
+          return (w === 0 ? "Không tạ" : `Tạ ${w}kg`) + prop;
+        }
+      }
+      return item.equip;
     }
 
     function getEffRepTarget(item) {
@@ -3239,6 +3915,32 @@
           : `${sets} vòng × (${subs.length} bài × ${sw}s liên tục)`;
       }
       return item.reps;
+    }
+
+    function getBonusCooldownItem(nextIdx) {
+      return {
+        ...EX.wallCalf,
+        exKey: "bonusCooldown",
+        id: `bonusCooldown_${nextIdx}`,
+        name: `${nextIdx}. Xả cơ tự điều tiết (+2p): Ép bắp chân & Gác chân tường`,
+        equip: "Thảm & tường",
+        sets: 1,
+        workSec: 120,
+        restSec: 0,
+        unilateral: false,
+        isStretch: true,
+        isBonusCooldown: true,
+        reps: "2 phút xả cơ bổ sung (1p ép gót + 1p gác chân)",
+        cue: "Bổ sung theo cảnh báo căng chân: 60 giây đầu ép sát gót chân dựa tường mỗi bên 30s, 60 giây cuối gác thẳng 2 chân lên tường thả lỏng hoàn toàn bắp chân."
+      };
+    }
+
+    function getItemsForConfig(cfg) {
+      const base = cfg.items;
+      if (autoCooldownAdded && cfg.key === currentKey && cfg.key !== "stretch") {
+        return [...base, getBonusCooldownItem(base.length + 1)];
+      }
+      return base;
     }
 
     // Accurate ACSM MET Calorie Formula: kcal/min = (MET * 3.5 * weightKg) / 200
@@ -3276,20 +3978,22 @@
 
     function calcDayKcal(cfg) {
       let sum = 0;
-      cfg.items.forEach((it, idx) => { sum += calcExerciseKcal(it, idx === cfg.items.length - 1); });
+      const list = getItemsForConfig(cfg);
+      list.forEach((it, idx) => { sum += calcExerciseKcal(it, idx === list.length - 1); });
       return Math.round(sum);
     }
 
     function calcDayDurationMin(cfg) {
       let total = 0;
-      cfg.items.forEach((it, i) => {
+      const list = getItemsForConfig(cfg);
+      list.forEach((it, i) => {
         const sets = getEffSets(it);
         const w = getEffWorkSec(it);
         const r = getEffRestSec(it);
         const sw = it.unilateral ? (it.switchSec || 10) : 0;
         for (let s = 0; s < sets; s++) {
           total += it.unilateral ? (w + sw + w) : w;
-          const isLast = (i === cfg.items.length - 1) && (s === sets - 1);
+          const isLast = (i === list.length - 1) && (s === sets - 1);
           if (!isLast && r > 0) total += r;
         }
       });
@@ -3331,6 +4035,12 @@
       }
     });
 
+    // Haptic Vibration Feedback (Android / supported mobile browsers)
+    function vibratePattern(pattern) {
+      if (!hapticEnabled || typeof navigator === "undefined" || typeof navigator.vibrate !== "function") return;
+      try { navigator.vibrate(pattern); } catch (e) {}
+    }
+
     // Web Audio API Synthesized Beeps
     function ensureAudio() {
       if (!audioCtx) {
@@ -3360,14 +4070,15 @@
       } catch (e) {}
     }
 
-    function beepCountdown() { playTone(660, 100, 0, "sine", 0.22); }
-    function beepStartWork() { playTone(880, 110, 0, "triangle", 0.26); playTone(1174, 180, 120, "triangle", 0.26); }
-    function beepSwitchSide() { playTone(784, 110, 0, "triangle", 0.24); playTone(987, 150, 130, "triangle", 0.24); }
-    function beepStartRest() { playTone(660, 110, 0, "sine", 0.22); playTone(440, 200, 120, "sine", 0.22); }
+    function beepCountdown() { playTone(660, 100, 0, "sine", 0.22); vibratePattern(35); }
+    function beepStartWork() { playTone(880, 110, 0, "triangle", 0.26); playTone(1174, 180, 120, "triangle", 0.26); vibratePattern([70, 40, 70]); }
+    function beepSwitchSide() { playTone(784, 110, 0, "triangle", 0.24); playTone(987, 150, 130, "triangle", 0.24); vibratePattern([60, 40, 110]); }
+    function beepStartRest() { playTone(660, 110, 0, "sine", 0.22); playTone(440, 200, 120, "sine", 0.22); vibratePattern(85); }
     function beepComplete() {
       playTone(523.25, 130, 0, "triangle", 0.25);
       playTone(659.25, 130, 140, "triangle", 0.25);
       playTone(783.99, 260, 280, "triangle", 0.28);
+      vibratePattern([80, 50, 80, 50, 150]);
     }
     function playTempoTick(phaseIdx) {
       if (!metronomeEnabled || !soundEnabled || !isRunning) return;
@@ -3375,7 +4086,7 @@
       playTone(freqs[phaseIdx % 3] || 520, 55, 0, "sine", 0.14);
     }
 
-    // Vietnamese Fitness Coach Voice
+    // Vietnamese Fitness Coach Voice (with Rate + Device Voice Selector)
     let cachedViVoice = null;
     const MOTIVATION_LINES = [
       "Rất tốt! Giữ nhịp thở đều và siết chắc cơ mông nhé!",
@@ -3388,6 +4099,10 @@
       if (!("speechSynthesis" in window)) return null;
       const voices = window.speechSynthesis.getVoices() || [];
       if (!voices.length) return null;
+      if (voiceName) {
+        const exact = voices.find(v => v.name === voiceName);
+        if (exact) { cachedViVoice = exact; return exact; }
+      }
       const vi = voices.filter(v => (v.lang || "").toLowerCase().startsWith("vi"));
       if (vi.length) {
         cachedViVoice = vi.find(v => /linh|google|an|hoai/i.test(v.name)) || vi[0];
@@ -3396,10 +4111,29 @@
       return null;
     }
 
+    function populateVoiceSelect() {
+      const sel = document.getElementById("selVoice");
+      if (!sel || !("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const viVoices = voices.filter(v => (v.lang || "").toLowerCase().startsWith("vi"));
+      const list = viVoices.length ? viVoices : voices.slice(0, 8);
+      sel.innerHTML = '<option value="">Tự động (Tiếng Việt tối ưu)</option>';
+      list.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.name === voiceName) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
     if ("speechSynthesis" in window) {
       pickVietnameseVoice();
       if (typeof window.speechSynthesis.onvoiceschanged !== "undefined") {
-        window.speechSynthesis.onvoiceschanged = pickVietnameseVoice;
+        window.speechSynthesis.onvoiceschanged = () => {
+          pickVietnameseVoice();
+          populateVoiceSelect();
+        };
       }
     }
 
@@ -3415,10 +4149,10 @@
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = "vi-VN";
-        const v = cachedViVoice || pickVietnameseVoice();
+        const v = pickVietnameseVoice();
         if (v) utter.voice = v;
-        utter.rate = 1.06;
-        utter.pitch = 1.1;
+        utter.rate = voiceRate || 1.0;
+        utter.pitch = 1.08;
         utter.volume = 1.0;
         window.speechSynthesis.speak(utter);
       } catch (e) {}
@@ -3467,6 +4201,9 @@
     const btnMetronomeToggle = $("btnMetronomeToggle");
     const btnVoiceToggle = $("btnVoiceToggle");
     const btnSoundToggle = $("btnSoundToggle");
+    const btnHapticToggle = $("btnHapticToggle");
+    const elVoiceRateDisplay = $("voiceRateDisplay");
+    const selVoice = $("selVoice");
     const btnTestBeep = $("btnTestBeep");
     const btnFocusMode = $("btnFocusMode");
     const focusLabel = $("focusLabel");
@@ -3476,20 +4213,59 @@
     const elSettingsSummaryPills = $("settingsSummaryPills");
     const elSettingsChevron = $("settingsChevron");
     const btnWristSafeToggle = $("btnWristSafeToggle");
+    const elAutoRegBanner = $("autoRegBanner");
+    const btnAddBonusCooldown = $("btnAddBonusCooldown");
+    const btnDismissAutoReg = $("btnDismissAutoReg");
     const btnOpenMetrics = $("btnOpenMetrics");
     const elMetricsModal = $("metricsModal");
     const btnCloseMetricsModal = $("btnCloseMetricsModal");
     const elMetricsForm = $("metricsForm");
     const elMetricsSummaryDelta = $("metricsSummaryDelta");
+    const elWhrCard = $("whrCard");
+    const elWhrValue = $("whrValue");
+    const elWhrDelta = $("whrDelta");
+    const elWhrBadge = $("whrBadge");
+    const elWhrPointer = $("whrPointer");
     const elMetricsChartWrap = $("metricsChartWrap");
     const elMetricsTrendSvg = $("metricsTrendSvg");
     const elMetricsHistoryList = $("metricsHistoryList");
+    const elStatCurrentStreak = $("statCurrentStreak");
+    const elStatBestStreak = $("statBestStreak");
+    const elStatSessions12w = $("statSessions12w");
     const elStatTotalWeeks = $("statTotalWeeks");
     const elStatTotalKcal = $("statTotalKcal");
+    const elHeatmapGrid = $("heatmapGrid");
+    const elHeatmapHoverInfo = $("heatmapHoverInfo");
+    const elFeelHistorySection = $("feelHistorySection");
+    const elFeelHistoryList = $("feelHistoryList");
     const elWeeklyHistoryList = $("weeklyHistoryList");
+    const inRemTime = $("inRemTime");
+    const selRemWeeks = $("selRemWeeks");
+    const selRemLead = $("selRemLead");
+    const btnExportIcs = $("btnExportIcs");
     const btnExportBackup = $("btnExportBackup");
     const inputImportBackup = $("inputImportBackup");
     const elBackupStatusMsg = $("backupStatusMsg");
+
+    const customExModal = $("customExModal");
+    const btnCustomEx = $("btnCustomEx");
+    const btnCloseCustomEx = $("btnCloseCustomEx");
+    const elCustomExNameSub = $("customExNameSub");
+    const inCustomWeight = $("inCustomWeight");
+    const lblCustomSets = $("lblCustomSets");
+    const valCustomSets = $("valCustomSets");
+    const lblCustomWork = $("lblCustomWork");
+    const valCustomWork = $("valCustomWork");
+    const valCustomRest = $("valCustomRest");
+    const elCustomExPreview = $("customExPreview");
+    const btnSetsMinus = $("btnSetsMinus");
+    const btnSetsPlus = $("btnSetsPlus");
+    const btnWorkMinus = $("btnWorkMinus");
+    const btnWorkPlus = $("btnWorkPlus");
+    const btnRestMinus = $("btnRestMinus");
+    const btnRestPlus = $("btnRestPlus");
+    const btnResetCustomEx = $("btnResetCustomEx");
+    const btnSaveCustomEx = $("btnSaveCustomEx");
 
     const confirmArchiveModal = $("confirmArchiveModal");
     const confirmArchiveBody = $("confirmArchiveBody");
@@ -3564,6 +4340,7 @@
     const elExerciseImg = $("exerciseImg");
     const elRestOverlay = $("restOverlay");
     const elRestOverlaySub = $("restOverlaySub");
+    const elRestOverlayCount = $("restOverlayCount");
     const elRestOverlayTitle = $("restOverlayTitle");
     const elRestNextHint = $("restNextHint");
 
@@ -3604,8 +4381,12 @@
     }
 
     function getDayConfig() { return DAY_CONFIG[currentKey] || DAY_CONFIG.T2; }
-    function getRoutine() { return getDayConfig().items; }
-    function getCurrentItem() { return getRoutine()[stepIndex]; }
+    function getRoutine() { return getItemsForConfig(getDayConfig()); }
+    function getCurrentItem() {
+      const list = getRoutine();
+      if (stepIndex >= list.length) stepIndex = Math.max(0, list.length - 1);
+      return list[stepIndex];
+    }
 
     function buildHiitSegments(item) {
       if (!item || !item.isHiitCombo) return [];
@@ -3670,6 +4451,7 @@
       const sets = getEffSets(item);
       const restSec = getEffRestSec(item);
       if (phase === "done") return "Buổi tập đã hoàn tất!";
+      if (phase === "prep") return `Bắt đầu: ${item.name}`;
       if (phase === "work") {
         if (item.unilateral && currentSide === "left") return `Đổi bên (${item.switchSec || 10}s) → Bên phải`;
         if (restSec > 0) {
@@ -3966,12 +4748,40 @@
       releaseWakeLock();
     }
 
+    function recordCompletedDate(dayKey, isDone) {
+      if (!WEEK_KEYS.includes(dayKey)) return;
+      const iso = getDateISOForCurrentWeekDay(dayKey);
+      if (isDone) {
+        const cfg = DAY_CONFIG[dayKey];
+        completedDates[iso] = {
+          dayKey,
+          kcal: calcDayKcal(cfg),
+          min: calcDayDurationMin(cfg)
+        };
+      } else {
+        delete completedDates[iso];
+      }
+    }
+
     function advanceInterval() {
       const list = getRoutine();
       const item = list[stepIndex];
       const sets = getEffSets(item);
       const restSec = getEffRestSec(item);
       hiitSegDurs = [];
+
+      if (phase === "prep") {
+        phase = "work";
+        timeLeft = getEffWorkSec(item);
+        totalPhaseSec = timeLeft;
+        if (isRunning) { phaseEndAt = Date.now() + timeLeft * 1000; lastTickSec = timeLeft; }
+        lastHiitSubIdx = -1;
+        hiitPreviewIdx = 0;
+        beepStartWork();
+        announceStartExercise(item, stepIndex, currentSet, currentSide);
+        render();
+        return;
+      }
 
       if (phase === "work") {
         if (item.unilateral && currentSide === "left") {
@@ -3995,6 +4805,7 @@
           stopTimer();
           if (WEEK_KEYS.includes(currentKey)) {
             checkedDays[currentKey] = true;
+            recordCompletedDate(currentKey, true);
             saveState();
           }
           beepComplete();
@@ -4052,6 +4863,11 @@
 
     function onSecondTick() {
       const item = getCurrentItem();
+      if (phase === "prep") {
+        if (timeLeft <= 3 && timeLeft >= 1) beepCountdown();
+        renderTimerOnly();
+        return;
+      }
       if (phase === "work") {
         if (item.isHiitCombo) {
           const hs = getHiitSubState(item, timeLeft);
@@ -4104,17 +4920,39 @@
       stopTimer();
       isRunning = true;
       hiitPreviewIdx = 0;
+      const item = getCurrentItem();
+
+      // Trigger "Get Ready" Prep Countdown before Set 1 / fresh start of an exercise
+      if (phase === "work" && timeLeft >= totalPhaseSec && prepSec > 0) {
+        phase = "prep";
+        timeLeft = prepSec;
+        totalPhaseSec = prepSec;
+        phaseEndAt = Date.now() + prepSec * 1000;
+        lastTickSec = prepSec;
+        requestWakeLock();
+        beepCountdown();
+        speakCoach(`Chuẩn bị vào tư thế ${cleanSpokenName(item.name)}! Bắt đầu sau ${prepSec} giây!`);
+        timerId = setInterval(reconcileTimer, 200);
+        render();
+        return;
+      }
+
       phaseEndAt = Date.now() + timeLeft * 1000;
       lastTickSec = timeLeft;
       requestWakeLock();
-      beepStartWork();
-      if (phase === "work") {
-        if (timeLeft >= totalPhaseSec) announceStartExercise(getCurrentItem(), stepIndex, currentSet, currentSide);
-        else speakCoach("Tiếp tục nào! Giữ vững nhịp độ nhé!");
-      } else if (phase === "switch") {
-        speakCoach(`Chuẩn bị sang bên phải trong ${timeLeft} giây!`);
-      } else if (phase === "rest") {
-        speakCoach(`Tiếp tục nghỉ ${timeLeft} giây, hít thở sâu nhé!`);
+      if (phase === "prep") {
+        beepCountdown();
+        speakCoach(`Chuẩn bị vào tư thế trong ${timeLeft} giây!`);
+      } else {
+        beepStartWork();
+        if (phase === "work") {
+          if (timeLeft >= totalPhaseSec) announceStartExercise(item, stepIndex, currentSet, currentSide);
+          else speakCoach("Tiếp tục nào! Giữ vững nhịp độ nhé!");
+        } else if (phase === "switch") {
+          speakCoach(`Chuẩn bị sang bên phải trong ${timeLeft} giây!`);
+        } else if (phase === "rest") {
+          speakCoach(`Tiếp tục nghỉ ${timeLeft} giây, hít thở sâu nhé!`);
+        }
       }
       timerId = setInterval(reconcileTimer, 200);
       render();
@@ -4170,6 +5008,7 @@
       resetRoutine();
       renderWeek();
       renderHabits();
+      renderAutoRegBanner();
     }
 
     function jumpToStep(idx) {
@@ -4193,7 +5032,7 @@
     function prevStep() {
       const item = getCurrentItem();
       hiitSegDurs = [];
-      if (phase === "rest" || phase === "switch") {
+      if (phase === "prep" || phase === "rest" || phase === "switch") {
         stopTimer();
         phase = "work";
         timeLeft = getEffWorkSec(item);
@@ -4234,6 +5073,9 @@
 
     function renderTimerOnly() {
       const item = getCurrentItem();
+      if (phase === "prep") {
+        elRestOverlayCount.textContent = String(Math.max(0, timeLeft));
+      }
       if (item && item.isHiitCombo && phase === "work") {
         const hs = getHiitSubState(item, timeLeft);
         if (hs) {
@@ -4261,7 +5103,16 @@
       btnVoiceToggle.setAttribute("aria-pressed", String(voiceEnabled));
       btnSoundToggle.setAttribute("aria-pressed", String(soundEnabled));
       btnMetronomeToggle.setAttribute("aria-pressed", String(metronomeEnabled));
+      btnHapticToggle.setAttribute("aria-pressed", String(hapticEnabled));
       audioStatusDot.classList.toggle("is-muted", !voiceEnabled && !soundEnabled);
+      document.querySelectorAll(".prep-sec-btn").forEach((b) => {
+        b.classList.toggle("is-active", Number(b.getAttribute("data-prep")) === prepSec);
+      });
+      document.querySelectorAll(".vrate-btn").forEach((b) => {
+        b.classList.toggle("is-active", Math.abs(Number(b.getAttribute("data-rate")) - voiceRate) < 0.01);
+      });
+      elVoiceRateDisplay.textContent = `${voiceRate.toFixed(1)}×`;
+      populateVoiceSelect();
     }
 
     function applyTheme() {
@@ -4330,20 +5181,43 @@
     // Lightweight Calorie Refresh (avoids thrashing animations when editing weight)
     function refreshCalorieDisplays() {
       const cfg = getDayConfig();
+      const list = getItemsForConfig(cfg);
       const realMin = calcDayDurationMin(cfg);
       const dayKcal = calcDayKcal(cfg);
       elSelectedDayBanner.textContent = `${cfg.title} · ${cfg.summaryBase} (~${realMin} phút · ~${dayKcal} kcal)`;
-      elPlaylistSubheading.textContent = `${cfg.items.length} bài · ~${realMin} phút · ~${dayKcal} kcal (${userWeightKg}kg)`;
+      elPlaylistSubheading.textContent = `${list.length} bài · ~${realMin} phút · ~${dayKcal} kcal (${userWeightKg}kg)`;
       elExerciseList.querySelectorAll(".ex-kcal").forEach((span, idx) => {
-        const ex = cfg.items[idx];
-        if (ex) span.textContent = `~${calcExerciseKcal(ex, idx === cfg.items.length - 1)} kcal`;
+        const ex = list[idx];
+        if (ex) span.textContent = `~${calcExerciseKcal(ex, idx === list.length - 1)} kcal`;
       });
       renderWeek();
     }
 
+    function renderAutoRegBanner() {
+      if (autoRegDismissed) {
+        elAutoRegBanner.classList.add("hidden");
+        return;
+      }
+      const recent2 = feelHistory.slice(-2);
+      const needRecovery = recent2.length >= 2 && recent2.every(r => r.feel === "leg");
+      if (!needRecovery) {
+        elAutoRegBanner.classList.add("hidden");
+        return;
+      }
+      elAutoRegBanner.classList.remove("hidden");
+      if (autoCooldownAdded) {
+        btnAddBonusCooldown.textContent = "✓ Đã thêm +2p xả bắp chân cuối buổi";
+        btnAddBonusCooldown.classList.add("is-added");
+      } else {
+        btnAddBonusCooldown.textContent = "+ Thêm 2p giãn bắp chân cuối buổi";
+        btnAddBonusCooldown.classList.remove("is-added");
+      }
+    }
+
     function render() {
       const cfg = getDayConfig();
-      const list = cfg.items;
+      const list = getItemsForConfig(cfg);
+      if (stepIndex >= list.length) stepIndex = Math.max(0, list.length - 1);
       const item = list[stepIndex];
       const sets = getEffSets(item);
       const realMin = calcDayDurationMin(cfg);
@@ -4392,7 +5266,18 @@
         }
       }
 
-      if (phase === "work") {
+      if (phase === "prep") {
+        elPhaseBadge.className = "phase-badge is-switch";
+        elPhaseText.textContent = "CHUẨN BỊ";
+        elTimerRing.style.stroke = "var(--amber)";
+        elTimerSubLabel.textContent = "Vào tư thế";
+        elRestOverlay.className = "rest-scrim is-prep";
+        elRestOverlaySub.textContent = "Đặt điện thoại & vào tư thế chuẩn";
+        elRestOverlayCount.classList.remove("hidden");
+        elRestOverlayCount.textContent = String(Math.max(0, timeLeft));
+        elRestOverlayTitle.textContent = "CHUẨN BỊ BẮT ĐẦU";
+        elRestNextHint.textContent = cleanSpokenName(item.name);
+      } else if (phase === "work") {
         if (hs && hs.isTrans) {
           elPhaseBadge.className = "phase-badge is-switch";
           elPhaseText.textContent = "CHUYỂN ĐỘNG TÁC";
@@ -4404,12 +5289,14 @@
           elTimerRing.style.stroke = "var(--accent)";
           elTimerSubLabel.textContent = "Giây tập";
         }
+        elRestOverlayCount.classList.add("hidden");
         elRestOverlay.classList.add("hidden");
       } else if (phase === "switch") {
         elPhaseBadge.className = "phase-badge is-switch";
         elPhaseText.textContent = "ĐỔI BÊN";
         elTimerRing.style.stroke = "var(--amber)";
         elTimerSubLabel.textContent = "Đổi chân";
+        elRestOverlayCount.classList.add("hidden");
         elRestOverlay.className = "rest-scrim is-switch";
         elRestOverlaySub.textContent = "Chuyển tư thế nhanh · Giữ nhịp thở đều";
         elRestOverlayTitle.textContent = "ĐỔI SANG BÊN PHẢI";
@@ -4419,6 +5306,7 @@
         elPhaseText.textContent = "NGHỈ GIỮA HIỆP";
         elTimerRing.style.stroke = "var(--teal)";
         elTimerSubLabel.textContent = "Giây nghỉ";
+        elRestOverlayCount.classList.add("hidden");
         elRestOverlay.className = "rest-scrim";
         elRestOverlaySub.textContent = "Hít thở sâu & thả lỏng chân";
         elRestOverlayTitle.textContent = "NGHỈ GIỮA HIỆP";
@@ -4428,10 +5316,16 @@
         elPhaseText.textContent = "HOÀN THÀNH";
         elTimerRing.style.stroke = "var(--teal)";
         elTimerSubLabel.textContent = "Xong buổi";
+        elRestOverlayCount.classList.add("hidden");
         elRestOverlay.classList.add("hidden");
       }
 
-      elEquipBadge.textContent = item.equip;
+      elEquipBadge.textContent = getEffEquip(item);
+      const hasOv = !!getExOverride(item);
+      btnCustomEx.classList.toggle("is-modified", hasOv);
+      btnCustomEx.textContent = hasOv ? "⚙ Đã tùy chỉnh" : "⚙ Tùy chỉnh";
+      btnCustomEx.classList.toggle("hidden", !!item.isBonusCooldown);
+
       elSetCounter.textContent = (item.isHiitCombo ? "Vòng " : "Hiệp ") + `${currentSet} / ${sets}`;
       elStepIndexLabel.textContent = `Bước ${stepIndex + 1} / ${list.length}`;
       elExerciseTitle.textContent = displayTitle;
@@ -4649,10 +5543,152 @@
       elMetricsTrendSvg.innerHTML = parts.join("");
     }
 
+    function renderWhrCard() {
+      const pairs = bodyMetrics
+        .map((m) => ({ w: parseFloat(m.waist), g: parseFloat(m.glute) }))
+        .filter((p) => !isNaN(p.w) && !isNaN(p.g) && p.w > 30 && p.g > 50);
+      if (!pairs.length) {
+        elWhrCard.classList.add("hidden");
+        return;
+      }
+      elWhrCard.classList.remove("hidden");
+      const latest = pairs[pairs.length - 1];
+      const whr = latest.w / latest.g;
+      elWhrValue.textContent = whr.toFixed(2);
+      if (pairs.length >= 2) {
+        const firstWhr = pairs[0].w / pairs[0].g;
+        const diff = +(whr - firstWhr).toFixed(2);
+        elWhrDelta.textContent = diff === 0 ? "(ổn định)" : `${diff > 0 ? "+" : ""}${diff.toFixed(2)} so với mốc đầu`;
+        elWhrDelta.style.color = diff <= 0 ? "var(--teal)" : "var(--accent)";
+      } else {
+        elWhrDelta.textContent = `(${latest.w} / ${latest.g} cm)`;
+        elWhrDelta.style.color = "var(--mute)";
+      }
+      if (whr <= 0.72) {
+        elWhrBadge.textContent = "Đồng hồ cát tối ưu";
+        elWhrBadge.className = "whr-badge";
+      } else if (whr <= 0.80) {
+        elWhrBadge.textContent = "Cân đối khỏe mạnh";
+        elWhrBadge.className = "whr-badge";
+      } else {
+        elWhrBadge.textContent = "Ưu tiên giảm mỡ eo";
+        elWhrBadge.className = "whr-badge is-warn";
+      }
+      const pct = Math.max(2, Math.min(98, ((whr - 0.60) / (0.95 - 0.60)) * 100));
+      elWhrPointer.style.left = pct.toFixed(1) + "%";
+    }
+
+    function computeStreaks() {
+      const today = new Date();
+      const todayISO = toLocalDateISO(today);
+      const isDone = (iso) => !!completedDates[iso];
+
+      // Current streak: walk backward from today (or yesterday if today not yet done), skipping Sunday rest days smoothly
+      let currentStreak = 0;
+      const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      if (!isDone(todayISO)) cursor.setDate(cursor.getDate() - 1);
+      for (let i = 0; i < 365; i++) {
+        const iso = toLocalDateISO(cursor);
+        if (isDone(iso)) {
+          currentStreak++;
+          cursor.setDate(cursor.getDate() - 1);
+        } else if (cursor.getDay() === 0) {
+          // Sunday is official rest day — do not break streak if previous Saturday was active
+          cursor.setDate(cursor.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+
+      // Best streak across all recorded dates
+      const keys = Object.keys(completedDates).sort();
+      let bestStreak = currentStreak;
+      if (keys.length) {
+        const firstParts = keys[0].split("-").map(Number);
+        const walk = new Date(firstParts[0], firstParts[1] - 1, firstParts[2]);
+        let run = 0;
+        while (walk <= today) {
+          const iso = toLocalDateISO(walk);
+          if (isDone(iso)) {
+            run++;
+            if (run > bestStreak) bestStreak = run;
+          } else if (walk.getDay() !== 0) {
+            run = 0;
+          }
+          walk.setDate(walk.getDate() + 1);
+        }
+      }
+      return { currentStreak, bestStreak };
+    }
+
+    function renderHeatmapAndStreaks() {
+      const today = new Date();
+      const todayISO = toLocalDateISO(today);
+      const jsDay = today.getDay(); // 0=Sun..6=Sat
+      const mondayOffset = jsDay === 0 ? -6 : (1 - jsDay);
+      const thisMonday = new Date(today.getFullYear(), today.getMonth(), today.getDate() + mondayOffset);
+      // 12 weeks ending on Sunday of current week = 84 cells (12 cols x 7 rows Mon..Sun)
+      const startMonday = new Date(thisMonday.getFullYear(), thisMonday.getMonth(), thisMonday.getDate() - 11 * 7);
+
+      elHeatmapGrid.innerHTML = "";
+      let sessions12w = 0;
+      const dayNames = ["Chủ nhật", "Thứ 2", "Thứ 3", "Thứ 4", "Thứ 5", "Thứ 6", "Thứ 7"];
+
+      for (let i = 0; i < 84; i++) {
+        const d = new Date(startMonday.getFullYear(), startMonday.getMonth(), startMonday.getDate() + i);
+        const iso = toLocalDateISO(d);
+        const rec = completedDates[iso];
+        const isFuture = d > today && !rec;
+        let lvl = 0;
+        if (rec) {
+          sessions12w++;
+          const k = Number(rec.kcal) || 120;
+          lvl = k >= 210 ? 3 : (k >= 120 ? 2 : 1);
+        }
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.className = "hm-cell" + (lvl ? ` lvl-${lvl}` : "") + (iso === todayISO ? " is-today" : "") + (isFuture ? " is-future" : "");
+        const desc = rec
+          ? `${dayNames[d.getDay()]}, ${formatDateVN(d)} · Đã tập (${rec.dayKey || ""}) · ~${Number(rec.kcal) || 0} kcal`
+          : `${dayNames[d.getDay()]}, ${formatDateVN(d)} · Chưa ghi nhận buổi tập`;
+        cell.setAttribute("aria-label", desc);
+        cell.title = desc;
+        cell.addEventListener("mouseenter", () => { elHeatmapHoverInfo.textContent = desc; });
+        cell.addEventListener("click", () => { elHeatmapHoverInfo.textContent = desc; });
+        elHeatmapGrid.appendChild(cell);
+      }
+
+      const { currentStreak, bestStreak } = computeStreaks();
+      elStatCurrentStreak.textContent = `${currentStreak} ngày`;
+      elStatBestStreak.textContent = `${bestStreak} ngày`;
+      elStatSessions12w.textContent = `${sessions12w} buổi`;
+    }
+
+    function renderFeelHistory() {
+      if (!feelHistory.length) {
+        elFeelHistorySection.classList.add("hidden");
+        return;
+      }
+      elFeelHistorySection.classList.remove("hidden");
+      elFeelHistoryList.innerHTML = "";
+      [...feelHistory].reverse().slice(0, 8).forEach((entry) => {
+        const span = document.createElement("span");
+        const isLeg = entry.feel === "leg";
+        span.className = "feel-pill" + (isLeg ? " is-leg" : "");
+        span.textContent = `${entry.date} (${entry.dayKey}): ${isLeg ? "⚠ Căng đùi/chân" : "✓ Mông ăn lực"}`;
+        elFeelHistoryList.appendChild(span);
+      });
+    }
+
     function renderWeeklyHistory() {
+      renderHeatmapAndStreaks();
+      renderFeelHistory();
       const totalHistKcal = weeklyHistory.reduce((acc, w) => acc + (Number(w.totalKcal) || 0), 0);
-      elStatTotalWeeks.textContent = `${weeklyHistory.length} tuần`;
-      elStatTotalKcal.textContent = `${totalHistKcal.toLocaleString("vi-VN")} kcal`;
+      const currentWeekKcal = WEEK_KEYS.reduce((acc, k) => acc + (checkedDays[k] ? calcDayKcal(DAY_CONFIG[k]) : 0), 0);
+      const totalDatesKcal = Object.values(completedDates).reduce((acc, r) => acc + (Number(r && r.kcal) || 0), 0);
+      const displayKcal = Math.max(totalDatesKcal, totalHistKcal + currentWeekKcal);
+      elStatTotalWeeks.textContent = `${weeklyHistory.length} tuần đã chốt`;
+      elStatTotalKcal.textContent = `${displayKcal.toLocaleString("vi-VN")} kcal`;
       elWeeklyHistoryList.innerHTML = "";
       if (!weeklyHistory.length) {
         elWeeklyHistoryList.innerHTML = '<p style="font-size:12px;color:var(--mute);font-style:italic;">Chưa lưu tuần nào. Khi xong tuần, bấm "Lưu &amp; Tuần mới" ở lịch 7 ngày để tích lũy lịch sử!</p>';
@@ -4680,8 +5716,12 @@
     }
 
     function renderMetricsModal() {
+      renderWhrCard();
       renderMetricsTrendChart();
       renderWeeklyHistory();
+      if (inRemTime) inRemTime.value = reminderTime;
+      if (selRemWeeks) selRemWeeks.value = String(reminderWeeks);
+      if (selRemLead) selRemLead.value = String(reminderLeadMin);
       elMetricsHistoryList.innerHTML = "";
       if (!bodyMetrics.length) {
         elMetricsSummaryDelta.classList.add("hidden");
@@ -4734,15 +5774,156 @@
       });
     }
 
+    // Custom Workout Editor (Per-Exercise Weight / Sets / Work / Rest)
+    function updateCustomExUI() {
+      if (!editingExItem) return;
+      lblCustomSets.textContent = editingExItem.isHiitCombo ? "Số vòng HIIT" : "Số hiệp";
+      lblCustomWork.textContent = editingExItem.isHiitCombo ? "Giây làm / động tác" : (editingExItem.unilateral ? "Giây tập / mỗi bên" : "Giây tập / hiệp");
+      valCustomSets.textContent = String(draftCustom.sets);
+      valCustomWork.textContent = `${draftCustom.workSec}s`;
+      valCustomRest.textContent = `${draftCustom.restSec}s`;
+      inCustomWeight.value = draftCustom.weightKg === "" ? "" : String(draftCustom.weightKg);
+      document.querySelectorAll("#customWeightChips .w-chip").forEach((c) => {
+        const cw = c.getAttribute("data-w");
+        c.classList.toggle("is-active", draftCustom.weightKg !== "" && Number(draftCustom.weightKg) === Number(cw));
+      });
+      // Preview duration & kcal
+      const simOv = {
+        weightKg: draftCustom.weightKg === "" ? undefined : Number(draftCustom.weightKg),
+        sets: draftCustom.sets,
+        workSec: editingExItem.isHiitCombo ? undefined : draftCustom.workSec,
+        subWorkSec: editingExItem.isHiitCombo ? draftCustom.workSec : undefined,
+        restSec: draftCustom.restSec
+      };
+      const prevOv = customExOverrides[editingExItem.exKey];
+      customExOverrides[editingExItem.exKey] = simOv;
+      const kcal = calcExerciseKcal(editingExItem, false);
+      const effW = getEffWorkSec(editingExItem);
+      if (prevOv) customExOverrides[editingExItem.exKey] = prevOv;
+      else delete customExOverrides[editingExItem.exKey];
+      const wTxt = draftCustom.weightKg === "" ? "Mặc định" : (Number(draftCustom.weightKg) === 0 ? "Không tạ" : `${draftCustom.weightKg}kg`);
+      elCustomExPreview.textContent = `Dự kiến: ${wTxt} · ${draftCustom.sets} ${editingExItem.isHiitCombo ? "vòng" : "hiệp"} × ${effW}s · nghỉ ${draftCustom.restSec}s (~${kcal} kcal)`;
+    }
+
+    function openCustomExModal() {
+      const item = getCurrentItem();
+      if (!item || item.isBonusCooldown) return;
+      editingExItem = item;
+      const ov = getExOverride(item) || {};
+      draftCustom = {
+        weightKg: ov.weightKg !== undefined ? ov.weightKg : "",
+        sets: getEffSets(item),
+        workSec: item.isHiitCombo ? getEffSubWorkSec(item) : getEffWorkSec(item),
+        restSec: getEffRestSec(item)
+      };
+      elCustomExNameSub.textContent = cleanSpokenName(item.name);
+      updateCustomExUI();
+      customExModal.classList.remove("hidden");
+    }
+
+    // RFC-5545 Calendar (.ics) Generator for 7-Day Workout Reminders
+    function icsEscape(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+    }
+    function formatIcsLocal(d) {
+      return `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}00`;
+    }
+    function exportCalendarIcs() {
+      const timeStr = (inRemTime && /^\d{2}:\d{2}$/.test(inRemTime.value)) ? inRemTime.value : reminderTime;
+      const weeksCount = Number(selRemWeeks ? selRemWeeks.value : reminderWeeks) || 8;
+      const leadMin = Number(selRemLead ? selRemLead.value : reminderLeadMin) || 15;
+      reminderTime = timeStr;
+      reminderWeeks = weeksCount;
+      reminderLeadMin = leadMin;
+      saveState();
+
+      const [hh, mm] = timeStr.split(":").map(Number);
+      const now = new Date();
+      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
+      const jsDayByWeekIdx = [1, 2, 3, 4, 5, 6, 0]; // T2=1 .. CN=0
+
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Tap Tai Nha PWA//v4.0 Pro//VI",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Lịch Tập Tại Nhà 7 Ngày"
+      ];
+
+      WEEK_KEYS.forEach((key, idx) => {
+        const cfg = DAY_CONFIG[key];
+        const durMin = Math.max(15, calcDayDurationMin(cfg));
+        const kcal = calcDayKcal(cfg);
+        const targetJsDay = jsDayByWeekIdx[idx];
+        const deltaDays = (targetJsDay - now.getDay() + 7) % 7;
+        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + deltaDays, hh, mm, 0);
+        if (start <= now) start.setDate(start.getDate() + 7);
+        const end = new Date(start.getTime() + durMin * 60000);
+        const exSummary = cfg.items.map(it => cleanSpokenName(it.name)).join(", ");
+        lines.push(
+          "BEGIN:VEVENT",
+          `UID:taptainha-${key.toLowerCase()}-${start.getTime()}@pwa.local`,
+          `DTSTAMP:${stamp}`,
+          `DTSTART:${formatIcsLocal(start)}`,
+          `DTEND:${formatIcsLocal(end)}`,
+          `RRULE:FREQ=WEEKLY;COUNT=${weeksCount}`,
+          `SUMMARY:${icsEscape(`Tập Tại Nhà (${cfg.title}) · ~${durMin}p · ~${kcal} kcal`)}`,
+          `DESCRIPTION:${icsEscape(`${cfg.summaryBase}\nCác bài tập: ${exSummary}`)}`,
+          "BEGIN:VALARM",
+          `TRIGGER:-PT${leadMin}M`,
+          "ACTION:DISPLAY",
+          `DESCRIPTION:${icsEscape(`Sắp đến giờ tập ${cfg.title}! Trải thảm và chuẩn bị 2 tạ 4kg nhé.`)}`,
+          "END:VALARM",
+          "END:VEVENT"
+        );
+      });
+
+      lines.push("END:VCALENDAR");
+      try {
+        const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `lich-tap-tai-nha-7-ngay-${weeksCount}tuan.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Đã tải lịch nhắc ${weeksCount} tuần (.ics) ✓`);
+      } catch (err) {
+        showToast("Không thể xuất tệp lịch trên trình duyệt này.");
+      }
+    }
+
+    function logFeelSession(feelType) {
+      feelLogs[currentKey] = feelType;
+      const now = new Date();
+      const dateISO = toLocalDateISO(now);
+      const dateStr = formatDateVN(now);
+      const existingIdx = feelHistory.findIndex(r => r.dateISO === dateISO && r.dayKey === currentKey);
+      const entry = { dateISO, date: dateStr, dayKey: currentKey, feel: feelType };
+      if (existingIdx >= 0) feelHistory[existingIdx] = entry;
+      else feelHistory.push(entry);
+      if (feelHistory.length > 40) feelHistory = feelHistory.slice(-40);
+      autoRegDismissed = false;
+      saveState();
+      renderFeelFeedback();
+      renderAutoRegBanner();
+      showToast(feelType === "glute" ? "Đã lưu: Mông ăn lực chuẩn ✓" : "Đã lưu phản hồi căng đùi/chân");
+    }
+
     function isAnyModalOpen() {
       return !elMetricsModal.classList.contains("hidden")
         || !confirmArchiveModal.classList.contains("hidden")
+        || !customExModal.classList.contains("hidden")
         || !installModal.classList.contains("hidden");
     }
 
     function closeAllModals() {
       elMetricsModal.classList.add("hidden");
       confirmArchiveModal.classList.add("hidden");
+      customExModal.classList.add("hidden");
       installModal.classList.add("hidden");
       audioPopover.classList.add("hidden");
       btnAudioMenu.setAttribute("aria-expanded", "false");
@@ -4782,6 +5963,7 @@
       const willOpen = audioPopover.classList.contains("hidden");
       audioPopover.classList.toggle("hidden", !willOpen);
       btnAudioMenu.setAttribute("aria-expanded", String(willOpen));
+      if (willOpen) populateVoiceSelect();
     });
     document.addEventListener("click", (e) => {
       if (!audioPopover.classList.contains("hidden") && !audioPopover.contains(e.target) && !btnAudioMenu.contains(e.target)) {
@@ -4809,12 +5991,148 @@
       renderAudioControls();
       if (metronomeEnabled) playTone(740, 60, 0, "sine", 0.16);
     });
+    btnHapticToggle.addEventListener("click", () => {
+      hapticEnabled = !hapticEnabled;
+      saveState();
+      renderAudioControls();
+      if (hapticEnabled) vibratePattern([45, 30, 45]);
+    });
+    document.querySelectorAll(".prep-sec-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        prepSec = Number(b.getAttribute("data-prep")) || 0;
+        saveState();
+        renderAudioControls();
+        showToast(prepSec > 0 ? `Đếm ngược chuẩn bị: ${prepSec} giây` : "Đã tắt đếm ngược chuẩn bị");
+      });
+    });
+    document.querySelectorAll(".vrate-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        voiceRate = Number(b.getAttribute("data-rate")) || 1.0;
+        saveState();
+        renderAudioControls();
+        speakCoach(`Tốc độ giọng đọc ${voiceRate.toFixed(1)} lần.`, true);
+      });
+    });
+    selVoice.addEventListener("change", () => {
+      voiceName = selVoice.value || "";
+      cachedViVoice = null;
+      saveState();
+      speakCoach("Xin chào! Cùng bắt đầu buổi tập hôm nay nhé!", true);
+    });
     btnTestBeep.addEventListener("click", () => {
       const prev = soundEnabled;
       soundEnabled = true;
       beepStartWork();
       soundEnabled = prev;
       speakCoach("Bài tập 1! Bên trái, sẵn sàng siết cơ mông, bắt đầu nào!", true);
+    });
+
+    // Auto-Regulation Bonus Cooldown Listeners
+    btnAddBonusCooldown.addEventListener("click", () => {
+      autoCooldownAdded = !autoCooldownAdded;
+      const list = getRoutine();
+      if (autoCooldownAdded && phase === "done") {
+        stepIndex = list.length - 1;
+        currentSet = 1;
+        currentSide = "left";
+        phase = "work";
+        timeLeft = getEffWorkSec(list[stepIndex]);
+        totalPhaseSec = timeLeft;
+      } else if (!autoCooldownAdded && stepIndex >= list.length) {
+        stopTimer();
+        stepIndex = Math.max(0, list.length - 1);
+        currentSet = 1;
+        phase = "work";
+        timeLeft = getEffWorkSec(list[stepIndex]);
+        totalPhaseSec = timeLeft;
+      }
+      renderAutoRegBanner();
+      render();
+      renderWeek();
+      showToast(autoCooldownAdded ? "Đã thêm +2 phút giãn bắp chân vào cuối buổi ✓" : "Đã bỏ bài giãn cơ bổ sung");
+    });
+    btnDismissAutoReg.addEventListener("click", () => {
+      autoRegDismissed = true;
+      renderAutoRegBanner();
+    });
+
+    // Custom Workout Editor Listeners
+    btnCustomEx.addEventListener("click", openCustomExModal);
+    btnCloseCustomEx.addEventListener("click", () => customExModal.classList.add("hidden"));
+    customExModal.addEventListener("click", (e) => { if (e.target === customExModal) customExModal.classList.add("hidden"); });
+    document.querySelectorAll("#customWeightChips .w-chip").forEach((c) => {
+      c.addEventListener("click", () => {
+        draftCustom.weightKg = Number(c.getAttribute("data-w"));
+        updateCustomExUI();
+      });
+    });
+    inCustomWeight.addEventListener("input", () => {
+      const raw = inCustomWeight.value.trim();
+      draftCustom.weightKg = raw === "" ? "" : Math.max(0, Math.min(60, parseFloat(raw) || 0));
+      updateCustomExUI();
+    });
+    btnSetsMinus.addEventListener("click", () => { draftCustom.sets = Math.max(1, draftCustom.sets - 1); updateCustomExUI(); });
+    btnSetsPlus.addEventListener("click", () => { draftCustom.sets = Math.min(12, draftCustom.sets + 1); updateCustomExUI(); });
+    btnWorkMinus.addEventListener("click", () => {
+      const minW = editingExItem && editingExItem.isHiitCombo ? 20 : 15;
+      draftCustom.workSec = Math.max(minW, draftCustom.workSec - 5);
+      updateCustomExUI();
+    });
+    btnWorkPlus.addEventListener("click", () => {
+      const maxW = editingExItem && editingExItem.isHiitCombo ? 75 : 600;
+      draftCustom.workSec = Math.min(maxW, draftCustom.workSec + 5);
+      updateCustomExUI();
+    });
+    btnRestMinus.addEventListener("click", () => { draftCustom.restSec = Math.max(0, draftCustom.restSec - 5); updateCustomExUI(); });
+    btnRestPlus.addEventListener("click", () => { draftCustom.restSec = Math.min(180, draftCustom.restSec + 5); updateCustomExUI(); });
+    btnResetCustomEx.addEventListener("click", () => {
+      if (!editingExItem) return;
+      delete customExOverrides[editingExItem.exKey];
+      saveState();
+      customExModal.classList.add("hidden");
+      stopTimer();
+      hiitSegDurs = [];
+      phase = "work";
+      const cur = getCurrentItem();
+      currentSet = Math.min(currentSet, getEffSets(cur));
+      timeLeft = getEffWorkSec(cur);
+      totalPhaseSec = timeLeft;
+      render();
+      renderWeek();
+      showToast("Đã khôi phục thông số mặc định cho bài này");
+    });
+    btnSaveCustomEx.addEventListener("click", () => {
+      if (!editingExItem) return;
+      const ov = {
+        sets: draftCustom.sets,
+        restSec: draftCustom.restSec
+      };
+      if (draftCustom.weightKg !== "") ov.weightKg = Number(draftCustom.weightKg);
+      if (editingExItem.isHiitCombo) ov.subWorkSec = draftCustom.workSec;
+      else ov.workSec = draftCustom.workSec;
+      customExOverrides[editingExItem.exKey] = ov;
+      saveState();
+      customExModal.classList.add("hidden");
+      stopTimer();
+      hiitSegDurs = [];
+      phase = "work";
+      const cur = getCurrentItem();
+      currentSet = Math.min(currentSet, getEffSets(cur));
+      timeLeft = getEffWorkSec(cur);
+      totalPhaseSec = timeLeft;
+      render();
+      renderWeek();
+      showToast("Đã lưu thông số tùy chỉnh cho bài tập ✓");
+    });
+
+    [inRemTime, selRemWeeks, selRemLead].forEach((el) => {
+      if (!el) return;
+      el.addEventListener("change", () => {
+        if (inRemTime && /^\d{2}:\d{2}$/.test(inRemTime.value)) reminderTime = inRemTime.value;
+        if (selRemWeeks) reminderWeeks = Number(selRemWeeks.value) || 8;
+        if (selRemLead) reminderLeadMin = Number(selRemLead.value) || 15;
+        saveState();
+      });
     });
 
     btnToggleSettings.addEventListener("click", () => {
@@ -4833,6 +6151,7 @@
     btnMarkDayDone.addEventListener("click", () => {
       if (!WEEK_KEYS.includes(currentKey)) return;
       checkedDays[currentKey] = !checkedDays[currentKey];
+      recordCompletedDate(currentKey, checkedDays[currentKey]);
       saveState();
       render();
       renderWeek();
@@ -4860,8 +6179,7 @@
       let burned = 0;
       WEEK_KEYS.forEach((k) => { if (checkedDays[k]) { daysDone++; burned += calcDayKcal(DAY_CONFIG[k]); } });
       const now = new Date();
-      const dateStr = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
-      weeklyHistory.push({ weekLabel: `Tuần ${progWeek}`, date: dateStr, daysDone, totalKcal: burned });
+      weeklyHistory.push({ weekLabel: `Tuần ${progWeek}`, date: formatDateVN(now), daysDone, totalKcal: burned });
       checkedDays = {};
       dailyHabits = {};
       progWeek = progWeek >= 4 ? 1 : (progWeek + 1);
@@ -4905,9 +6223,7 @@
         showToast("Hãy nhập ít nhất 1 số đo trước khi lưu");
         return;
       }
-      const now = new Date();
-      const dateStr = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
-      bodyMetrics.push({ date: dateStr, weight, waist, glute, thigh, calf });
+      bodyMetrics.push({ date: formatDateVN(new Date()), weight, waist, glute, thigh, calf });
       const parsedW = parseFloat(weight);
       if (!isNaN(parsedW) && parsedW >= 30 && parsedW <= 150) userWeightKg = parsedW;
       saveState();
@@ -4917,8 +6233,9 @@
       showToast("Đã lưu mốc số đo mới ✓");
     });
 
-    btnFeelGlute.addEventListener("click", () => { feelLogs[currentKey] = "glute"; saveState(); renderFeelFeedback(); });
-    btnFeelLeg.addEventListener("click", () => { feelLogs[currentKey] = "leg"; saveState(); renderFeelFeedback(); });
+    btnFeelGlute.addEventListener("click", () => logFeelSession("glute"));
+    btnFeelLeg.addEventListener("click", () => logFeelSession("leg"));
+    btnExportIcs.addEventListener("click", exportCalendarIcs);
 
     document.querySelectorAll(".prog-week-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4980,27 +6297,28 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { closeAllModals(); return; }
       if (isAnyModalOpen()) return;
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
       if (e.code === "Space") { e.preventDefault(); togglePlayPause(); }
       else if (e.code === "ArrowRight") { e.preventDefault(); if (phase !== "done") advanceInterval(); }
       else if (e.code === "ArrowLeft") { e.preventDefault(); prevStep(); }
     });
 
-    // Backup & Restore JSON
+    // Backup & Restore JSON (v4.0)
     btnExportBackup.addEventListener("click", () => {
       try {
         const payload = {
-          version: "3.5",
+          version: "4.0",
           exportedAt: new Date().toISOString(),
           checkedDays, progWeek, cardioMode, userWeightKg,
-          dailyHabits, bodyMetrics, feelLogs, weeklyHistory,
-          darkMode, metronomeEnabled, wristSafeMode, soundEnabled, voiceEnabled
+          dailyHabits, bodyMetrics, feelLogs, feelHistory, completedDates, customExOverrides,
+          weeklyHistory, darkMode, metronomeEnabled, wristSafeMode, soundEnabled, voiceEnabled,
+          hapticEnabled, prepSec, voiceRate, voiceName, reminderTime, reminderWeeks, reminderLeadMin
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `tap-tai-nha-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `tap-tai-nha-backup-${toLocalDateISO(new Date())}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -5029,18 +6347,29 @@
           if (parsed.dailyHabits && typeof parsed.dailyHabits === "object") dailyHabits = parsed.dailyHabits;
           if (Array.isArray(parsed.bodyMetrics)) bodyMetrics = parsed.bodyMetrics;
           if (parsed.feelLogs && typeof parsed.feelLogs === "object") feelLogs = parsed.feelLogs;
+          if (Array.isArray(parsed.feelHistory)) feelHistory = parsed.feelHistory;
+          if (parsed.completedDates && typeof parsed.completedDates === "object") completedDates = parsed.completedDates;
+          if (parsed.customExOverrides && typeof parsed.customExOverrides === "object") customExOverrides = parsed.customExOverrides;
           if (Array.isArray(parsed.weeklyHistory)) weeklyHistory = parsed.weeklyHistory;
           if (typeof parsed.darkMode === "boolean") darkMode = parsed.darkMode;
           if (typeof parsed.metronomeEnabled === "boolean") metronomeEnabled = parsed.metronomeEnabled;
           if (typeof parsed.wristSafeMode === "boolean") wristSafeMode = parsed.wristSafeMode;
           if (typeof parsed.soundEnabled === "boolean") soundEnabled = parsed.soundEnabled;
           if (typeof parsed.voiceEnabled === "boolean") voiceEnabled = parsed.voiceEnabled;
+          if (typeof parsed.hapticEnabled === "boolean") hapticEnabled = parsed.hapticEnabled;
+          if ([0, 5, 8, 10].includes(parsed.prepSec)) prepSec = parsed.prepSec;
+          if (typeof parsed.voiceRate === "number" && parsed.voiceRate >= 0.8 && parsed.voiceRate <= 1.3) voiceRate = parsed.voiceRate;
+          if (typeof parsed.voiceName === "string") voiceName = parsed.voiceName;
+          if (typeof parsed.reminderTime === "string" && /^\d{2}:\d{2}$/.test(parsed.reminderTime)) reminderTime = parsed.reminderTime;
+          if ([4, 8, 12].includes(Number(parsed.reminderWeeks))) reminderWeeks = Number(parsed.reminderWeeks);
+          if ([10, 15, 30].includes(Number(parsed.reminderLeadMin))) reminderLeadMin = Number(parsed.reminderLeadMin);
           saveState();
           applyTheme();
           renderAudioControls();
           renderWristSafeBtn();
           renderProgWeeks();
           renderHabits();
+          renderAutoRegBanner();
           render();
           renderWeek();
           renderMetricsModal();
@@ -5063,7 +6392,6 @@
     const btnCloseInstallModal = $("btnCloseInstallModal");
     const btnModalOk = $("btnModalOk");
 
-    // Hide install button if already running as installed standalone PWA
     if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
       btnInstallPwa.classList.add("hidden");
     }
@@ -5104,6 +6432,7 @@
     renderWristSafeBtn();
     renderProgWeeks();
     renderHabits();
+    renderAutoRegBanner();
     render();
     renderWeek();
     setViewMode("anim");

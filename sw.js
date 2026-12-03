@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tap-tai-nha-pwa-v15';
+const CACHE_NAME = 'tap-tai-nha-pwa-v16';
 const FONT_CACHE = 'tap-tai-nha-fonts-v1';
 const ASSETS = [
   './',

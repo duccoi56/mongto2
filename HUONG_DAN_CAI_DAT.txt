@@ -1,14 +1,14 @@
-HƯỚNG DẪN ĐƯA WEB APP LÊN MẠNG & CÀI LÊN MÀN HÌNH CHÍNH ĐIỆN THOẠI (PWA v3.5 Pro)
+HƯỚNG DẪN ĐƯA WEB APP LÊN MẠNG & CÀI LÊN MÀN HÌNH CHÍNH ĐIỆN THOẠI (PWA v4.0 Pro)
 ==================================================================================
 
 Thư mục này đã đóng gói đầy đủ ứng dụng PWA hoàn chỉnh, chạy 100% OFFLINE (không còn phụ thuộc CDN bên ngoài):
-- index.html            : Toàn bộ ứng dụng đồng hồ tập 7 ngày + CSS nội tuyến + 43 ảnh giải phẫu động + giọng HLV + âm bíp
+- index.html            : Toàn bộ ứng dụng đồng hồ tập 7 ngày v4.0 Pro + 43 ảnh giải phẫu động + đếm ngược chuẩn bị + tùy chỉnh bài + tự điều tiết + Heatmap 12 tuần + WHR + xuất lịch .ics
 - manifest.webmanifest  : Cấu hình biểu tượng và chế độ toàn màn hình trên điện thoại
-- sw.js                 : Service Worker v15 giúp mở và tập offline mượt mà không cần mạng
+- sw.js                 : Service Worker v16 giúp mở và tập offline mượt mà không cần mạng
 - icon-192.png / 512.png: Biểu tượng ứng dụng cho iOS và Android
 
 CÁCH 1 — NHANH NHẤT (30 GIÂY, KHÔNG CẦN TÀI KHOẢN LẬP TRÌNH): NETLIFY DROP
-1. Giải nén tệp pwa-tap-tai-nha-v3.5-pro.zip ra một thư mục trên máy tính.
+1. Giải nén tệp pwa-tap-tai-nha-v4.0-pro.zip ra một thư mục trên máy tính.
 2. Truy cập trang https://app.netlify.com/drop trên trình duyệt.
 3. Kéo thả toàn bộ thư mục pwa-tap-tai-nha vào khung thả tệp.
 4. Netlify sẽ cấp ngay một đường link HTTPS miễn phí (dạng https://ten-ngau-nhien.netlify.app).
